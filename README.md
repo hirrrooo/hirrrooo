@@ -14,11 +14,6 @@
 <p align="center">
     <img src="https://skillicons.dev/icons?i=arch,docker,py,java,obsidian,vim" />
 </p>
-
-<p align="center">
-    <a href="https://hirrrooo.com">🌐 Personal Website (soon)</a>
-</p>
-
 <p align="center">
     <img src="https://komarev.com/ghpvc/?username=hirrrooo&label=Profile%20views&color=000000&style=pixel" alt="hirrrooo" />
 </p>
