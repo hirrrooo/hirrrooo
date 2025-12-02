@@ -16,8 +16,7 @@
 </p>
 
 <p align="center">
-    <a href="https://hirrrooo.com">🌐 Personal Website (soon)</a> | 
-    <a href="https://linkedin.com/in/JermaineL">LinkedIn</a>
+    <a href="https://hirrrooo.com">🌐 Personal Website (soon)</a>
 </p>
 
 <p align="center">
