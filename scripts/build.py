@@ -222,7 +222,7 @@ def esc(text: str) -> str:
 
 
 def get_token() -> str:
-    for key in ("PROFILE_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"):
+    for key in ("GH_TOKEN", "GITHUB_TOKEN"):
         val = os.environ.get(key, "").strip()
         if val:
             return val
