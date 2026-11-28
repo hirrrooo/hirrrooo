@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from icons import STACK_ICONS
 USERNAME = "hirrrooo"
 PROFILE_REPO = "hirrrooo"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -90,7 +91,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "dot": "#6e7787",
         "chip_bg": "#161b23",
         "chip_border": "#2b323d",
-        "heat": ["#161b22", "#4d231f", "#803028", "#b53f33", "#e05344"],
         "lang_palette": [
             "#e05344",
             "#5893d4",
@@ -115,7 +115,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "dot": "#9a9488",
         "chip_bg": "#f1efe8",
         "chip_border": "#dcd8cd",
-        "heat": ["#ece9e1", "#f0c2bc", "#e38f85", "#d86053", "#cf4436"],
         "lang_palette": [
             "#cf4436",
             "#3a76c0",
@@ -183,34 +182,9 @@ PROJECTS = [
 ]
 
 STACK_ROWS = [
-    ("LANGUAGES", ["Go", "Python", "TypeScript", "Bash", "PowerShell"]),
-    (
-        "INFRASTRUCTURE",
-        [
-            "Linux",
-            "RKE2 K8s",
-            "Proxmox VE",
-            "TrueNAS ZFS",
-            "Ansible",
-            "Docker",
-            "GitLab CI",
-            "Helm",
-        ],
-    ),
-    (
-        "IDENTITY & SEC",
-        [
-            "Keycloak (OIDC/LDAP)",
-            "Active Directory",
-            "Zero-Trust",
-            "Palo Alto NGFW",
-            "CrowdStrike",
-        ],
-    ),
-    (
-        "WEB & HARDWARE",
-        ["SvelteKit", "Tailwind", "PostgreSQL", "Prisma", "Custom PCBs", "3D CAD"],
-    ),
+    ("LANGUAGES", ["go", "typescript", "python", "javascript", "gnubash"]),
+    ("FRAMEWORKS", ["svelte", "nextdotjs", "tailwindcss", "prisma", "postgresql"]),
+    ("INFRA", ["linux", "kubernetes", "docker", "proxmox", "ansible"]),
 ]
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
@@ -281,8 +255,7 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
     cal = user["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"]
     days = [d for w in weeks for d in w["contributionDays"]]
-    total_contribs = int(cal["totalContributions"])
-    active_days = sum(1 for d in days if d["contributionCount"] > 0)
+    # Contribution streaks for the header telemetry card
 
     # Current streak (forgive today if 0 so morning rebuilds don't reset streak)
     current_streak = 0
@@ -329,31 +302,8 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
         top_langs = [(k, v * 100.0 / total_bytes) for k, v in head]
         top_langs.append(("Other", other_bytes * 100.0 / total_bytes))
 
-    # Quantile thresholds for heatmap levels 1..4 based on non-zero days
-    nonzero = sorted(d["contributionCount"] for d in days if d["contributionCount"] > 0)
-    if nonzero:
-        q1 = nonzero[max(0, int(len(nonzero) * 0.25) - 1)]
-        q2 = nonzero[max(0, int(len(nonzero) * 0.55) - 1)]
-        q3 = nonzero[max(0, int(len(nonzero) * 0.82) - 1)]
-    else:
-        q1, q2, q3 = 1, 3, 6
-
-    def heat_level(count: int) -> int:
-        if count <= 0:
-            return 0
-        if count <= q1:
-            return 1
-        if count <= q2:
-            return 2
-        if count <= q3:
-            return 3
-        return 4
-
     return {
         "now": now,
-        "updated_label": now.strftime("%b %d, %Y").lower().replace(" 0", " "),
-        "total_contribs": total_contribs,
-        "active_days": active_days,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
         "public_repos": user["repositories"]["totalCount"],
@@ -361,8 +311,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
         "latest_pushed": relative_time(latest_repo["pushedAt"], now) if latest_repo else "—",
         "top_langs": top_langs,
         "top_lang_label": f"{top_langs[0][0]} · {top_langs[0][1]:.0f}%" if top_langs else "Go",
-        "weeks": weeks,
-        "heat_level": heat_level,
         "repos_by_name": repos_by_name,
     }
 
@@ -428,7 +376,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     taglines = [
         "linux &amp; k8s infrastructure",
         "endpoint security tooling",
-        "fault-tolerant homelabs",
+        "fault-tolerant infrastructure",
         "custom vr hardware &amp; pcbs",
     ]
     tagline_delays = [0.0, -12.0, -8.0, -4.0]
@@ -638,112 +586,14 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
 """
 
 
-def render_stats(theme_name: str, m: dict[str, Any]) -> str:
-    t = THEMES[theme_name]
-    w, h = 840, 240
-
-    kpis = [
-        (f"{m['total_contribs']:,}", "contributions (12mo)", True),
-        (str(m["active_days"]), "active days", False),
-        (f"{m['current_streak']}d", "current streak", False),
-        (f"{m['longest_streak']}d", "longest streak", False),
-    ]
-    kpi_els = []
-    for idx, (val, label, highlight) in enumerate(kpis):
-        x = 24 + idx * 204
-        val_cls = "accent-val" if highlight else "fg"
-        kpi_els.append(
-            f"<g>"
-            f'<text x="{x}" y="54" class="{val_cls} mono" font-size="27" font-weight="600">{esc(val)}</text>'
-            f'<text x="{x}" y="75" class="mute" font-size="11.5">{esc(label)}</text>'
-            f"</g>"
-        )
-
-    # Heatmap grid (up to 53 weeks x 7 days)
-    weeks = m["weeks"][-53:]
-    cell = 11
-    gap = 3
-    step = cell + gap
-    grid_w = len(weeks) * step - gap
-    grid_x = 816 - grid_w  # right-align cleanly with right padding 24px
-    grid_y = 110
-
-    day_labels = [
-        (1, "mon"),
-        (3, "wed"),
-        (5, "fri"),
-    ]
-    day_label_els = [
-        f'<text x="24" y="{grid_y + row * step + 9}" class="faint" font-size="9.5">{lbl}</text>'
-        for row, lbl in day_labels
-    ]
-
-    heat_fn = m["heat_level"]
-    cells = []
-    for wi, week in enumerate(weeks):
-        x = grid_x + wi * step
-        col_delay = (wi * 0.14) % 5.6
-        for day in week["contributionDays"]:
-            row = int(day["weekday"])
-            y = grid_y + row * step
-            lvl = heat_fn(int(day["contributionCount"]))
-            fill = t["heat"][lvl]
-            if lvl == 4:
-                cells.append(
-                    f'<rect class="hi" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" '
-                    f'fill="{fill}" style="animation-delay:{col_delay:.2f}s"/>'
-                )
-            else:
-                cells.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>'
-                )
-
-    # Legend on bottom right
-    legend = []
-    lx = 708
-    for lvl, col in enumerate(t["heat"]):
-        legend.append(
-            f'<rect x="{lx + lvl * 14}" y="213" width="10" height="10" rx="2" fill="{col}"/>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contribution activity">
-<style>
-  .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
-  .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
-  .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
-  .accent-val {{ fill: {t["accent"]}; font-family: {MONO}; }}
-  .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
-  .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
-  .mono {{ font-family: {MONO}; }}
-  .hi {{ animation: ember 5.6s ease-in-out infinite; }}
-  @keyframes ember {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.68; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .hi {{ animation: none; }} }}
-</style>
-
-<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-
-{"".join(kpi_els)}
-<line class="sep" x1="24" y1="92" x2="816" y2="92"/>
-
-{"".join(day_label_els)}
-<g>{"".join(cells)}</g>
-
-<text x="24" y="222" class="faint" font-size="10">last 12 months  ·  updated {esc(m["updated_label"])}</text>
-<text x="699" y="222" class="faint" font-size="10" text-anchor="end">less</text>
-{"".join(legend)}
-<text x="782" y="222" class="faint" font-size="10">more</text>
-</svg>
-"""
-
-
 def render_langs(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 108
+    w, h = 412, 204
     langs = m["top_langs"]
     palette = t["lang_palette"]
 
-    bar_x = 24.0
-    bar_w = 792.0
+    bar_x = 22.0
+    bar_w = 368.0
     gap = 2.0
     n = len(langs)
     usable_w = bar_w - gap * max(0, n - 1)
@@ -756,38 +606,32 @@ def render_langs(theme_name: str, m: dict[str, Any]) -> str:
             seg_w = max(4.0, bar_x + bar_w - cur_x)
         col = palette[idx % len(palette)]
         segs.append(
-            f'<rect x="{cur_x:.2f}" y="44" width="{seg_w:.2f}" height="8" rx="2" fill="{col}"/>'
+            f'<rect x="{cur_x:.2f}" y="44" width="{seg_w:.2f}" height="9" rx="2" fill="{col}"/>'
         )
         cur_x += seg_w + gap
 
-    # Distribute legend items proportionally by measured width across bar_w
-    item_widths = []
-    for name, pct in langs:
-        pct_str = f"{pct:.1f}%"
-        name_w = len(name) * 7.0
-        pct_w = len(pct_str) * 6.7
-        item_widths.append(14.0 + name_w + 6.0 + pct_w)
-    total_items_w = sum(item_widths)
-    extra_gap = max(14.0, (bar_w - total_items_w) / max(1, n - 1)) if n > 1 else 0.0
-
+    # 2-column x 3-row language breakdown matching the stack card's vertical rhythm
+    col_xs = (22.0, 216.0)
+    col_w = 174.0
+    row_ys = (89.0, 131.0, 173.0)
     legend_els = []
-    lx = bar_x
-    for idx, (name, pct) in enumerate(langs):
+    for idx, (name, pct) in enumerate(langs[:6]):
         col = palette[idx % len(palette)]
+        cx = col_xs[idx % 2]
+        ry = row_ys[idx // 2]
         pct_str = f"{pct:.1f}%"
-        name_w = len(name) * 7.0
         legend_els.append(
             f"<g>"
-            f'<circle cx="{lx + 4:.1f}" cy="79" r="3.5" fill="{col}"/>'
-            f'<text x="{lx + 14:.1f}" y="83" class="fg mono" font-size="11.5">{esc(name)}</text>'
-            f'<text x="{lx + 14 + name_w + 6:.1f}" y="83" class="faint" font-size="11">{pct_str}</text>'
+            f'<circle cx="{cx + 4.5:.1f}" cy="{ry - 3.5:.1f}" r="3.5" fill="{col}"/>'
+            f'<text x="{cx + 15.5:.1f}" y="{ry:.1f}" class="fg mono" font-size="11.5">{esc(name)}</text>'
+            f'<text x="{cx + col_w:.1f}" y="{ry:.1f}" class="faint" font-size="11" text-anchor="end">{pct_str}</text>'
             f"</g>"
         )
-        lx += item_widths[idx] + extra_gap
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Top languages">
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
+  .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
   .mono {{ font-family: {MONO}; }}
@@ -795,11 +639,16 @@ def render_langs(theme_name: str, m: dict[str, Any]) -> str:
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
 
-<text x="24" y="28" class="faint" font-size="10.5" letter-spacing="1.2">TOP LANGUAGES</text>
-<text x="816" y="28" class="faint" font-size="10" text-anchor="end">public source repos</text>
+<text x="22" y="28" class="faint" font-size="10" letter-spacing="1.2">TOP LANGUAGES</text>
+<text x="390" y="28" class="faint" font-size="10" text-anchor="end">public repos</text>
 
-<clipPath id="bar-clip"><rect x="24" y="44" width="792" height="8" rx="4"/></clipPath>
+<clipPath id="bar-clip"><rect x="22" y="44" width="368" height="9" rx="4.5"/></clipPath>
 <g clip-path="url(#bar-clip)">{"".join(segs)}</g>
+
+<line class="sep" x1="22" y1="65" x2="390" y2="65"/>
+<line class="sep" x1="22" y1="107" x2="390" y2="107"/>
+<line class="sep" x1="22" y1="149" x2="390" y2="149"/>
+<line class="sep" x1="206" y1="73" x2="206" y2="186"/>
 
 {"".join(legend_els)}
 </svg>
@@ -808,32 +657,47 @@ def render_langs(theme_name: str, m: dict[str, Any]) -> str:
 
 def render_stack(theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 174
+    w, h = 412, 204
+    tile_size = 36.0
+    icon_size = 19.0
+    icon_scale = icon_size / 24.0
+    icon_pad = (tile_size - icon_size) / 2.0
+    tile_gap = 16.0
+    start_x = 146.0
 
+    row_centers = (68.0, 120.0, 172.0)
+    sep_ys = (94.0, 146.0)
     rows_svg = []
-    for r_idx, (group_label, items) in enumerate(STACK_ROWS):
-        y = 30 + r_idx * 36
-        chips = []
-        cx = 166.0
-        for item in items:
-            pw = mono_pill_width(item, font_px=11.0, pad_x=9.5)
-            chips.append(
-                f'<rect x="{cx:.1f}" y="{y - 14}" width="{pw:.1f}" height="23" rx="5.5" '
+    for r_idx, (group_label, slugs) in enumerate(STACK_ROWS):
+        cy = row_centers[r_idx]
+        ty = cy - tile_size / 2.0
+        tiles = []
+        for c_idx, slug in enumerate(slugs):
+            spec = STACK_ICONS[slug]
+            tx = start_x + c_idx * (tile_size + tile_gap)
+            fill = spec[theme_name]
+            ix = tx + icon_pad
+            iy = ty + icon_pad
+            tiles.append(
+                f"<g>"
+                f"<title>{esc(spec['label'])}</title>"
+                f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{tile_size:.0f}" height="{tile_size:.0f}" rx="8" '
                 f'fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
-                f'<text x="{cx + pw / 2:.1f}" y="{y + 1.5}" fill="{t["fg"]}" font-family="{MONO}" '
-                f'font-size="11" text-anchor="middle">{esc(item)}</text>'
+                f'<g transform="translate({ix:.2f},{iy:.2f}) scale({icon_scale:.4f})">'
+                f'<path d="{spec["d"]}" fill="{fill}"/>'
+                f"</g>"
+                f"</g>"
             )
-            cx += pw + 7.0
 
         sep = (
-            f'<line class="sep" x1="24" y1="{y + 18}" x2="816" y2="{y + 18}"/>'
-            if r_idx < len(STACK_ROWS) - 1
+            f'<line class="sep" x1="22" y1="{sep_ys[r_idx]:.0f}" x2="390" y2="{sep_ys[r_idx]:.0f}"/>'
+            if r_idx < len(sep_ys)
             else ""
         )
         rows_svg.append(
             f"<g>"
-            f'<text x="24" y="{y + 1.5}" class="faint" font-size="10" letter-spacing="1.2">{esc(group_label)}</text>'
-            f'{"".join(chips)}'
+            f'<text x="22" y="{cy + 3.5:.1f}" class="faint" font-size="9.5" letter-spacing="1.1">{esc(group_label)}</text>'
+            f'{"".join(tiles)}'
             f"</g>{sep}"
         )
 
@@ -842,10 +706,14 @@ def render_stack(theme_name: str) -> str:
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
   .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
-  /* static crisp architectural spec card */
 </style>
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+
+<text x="22" y="28" class="faint" font-size="10" letter-spacing="1.2">STACK</text>
+<text x="390" y="28" class="faint" font-size="10" text-anchor="end">languages · frameworks · infra</text>
+<line class="sep" x1="22" y1="40" x2="390" y2="40"/>
+
 {"".join(rows_svg)}
 </svg>
 """
@@ -870,9 +738,6 @@ def main() -> None:
             (ASSETS / f"{proj['slug']}-{theme_name}.svg").write_text(
                 render_project_card(theme_name, proj, metrics), encoding="utf-8"
             )
-        (ASSETS / f"stats-{theme_name}.svg").write_text(
-            render_stats(theme_name, metrics), encoding="utf-8"
-        )
         (ASSETS / f"langs-{theme_name}.svg").write_text(
             render_langs(theme_name, metrics), encoding="utf-8"
         )
@@ -882,9 +747,8 @@ def main() -> None:
 
     print(
         f"Generated SVGs in {ASSETS} "
-        f"(contribs={metrics['total_contribs']}, active_days={metrics['active_days']}, "
-        f"streak={metrics['current_streak']}d, best={metrics['longest_streak']}d, "
-        f"latest={metrics['latest_repo_name']} {metrics['latest_pushed']})"
+        f"(streak={metrics['current_streak']}d, best={metrics['longest_streak']}d, "
+        f"top={metrics['top_lang_label']}, latest={metrics['latest_repo_name']} {metrics['latest_pushed']})"
     )
 
 
