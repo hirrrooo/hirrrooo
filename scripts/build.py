@@ -380,23 +380,23 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     for i in range(19):
         y = 20 + i * 9.5
         if i % 6 == 0:
-            tw, col = 15, t["tick_major"]
+            tw, col = 14, t["tick_major"]
         elif i % 3 == 0:
-            tw, col = 10, t["tick"]
+            tw, col = 9, t["tick"]
         else:
-            tw, col = 6, t["tick"]
+            tw, col = 5, t["tick"]
         ticks.append(
-            f'<line x1="12" y1="{y:.1f}" x2="{12 + tw}" y2="{y:.1f}" stroke="{col}" stroke-width="1"/>'
+            f'<line x1="0" y1="{y:.1f}" x2="{tw}" y2="{y:.1f}" stroke="{col}" stroke-width="1"/>'
         )
 
     # Subtle Fibonacci/lattice stipple cluster (callback to ParticleSculpture.svelte)
     dots = []
-    cx, cy = 442.0, 108.0
+    cx, cy = 452.0, 108.0
     golden = math.pi * (3.0 - math.sqrt(5.0))
     for i in range(38):
-        r = 12.0 + math.sqrt(i / 38.0) * 56.0
+        r = 10.0 + math.sqrt(i / 38.0) * 52.0
         theta = i * golden
-        dx = cx + math.cos(theta) * r * 1.15
+        dx = cx + math.cos(theta) * r * 0.98
         dy = cy + math.sin(theta) * r * 0.92
         radius = 1.15 + (i % 3) * 0.35
         delay = (i * 0.19) % 4.8
@@ -417,11 +417,11 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     ]
     telemetry_rows = []
     for idx, (k, v) in enumerate(rows):
-        y = 82 + idx * 22
+        y = 81 + idx * 23
         telemetry_rows.append(
             f"<g>"
-            f'<text x="532" y="{y}" class="faint" font-size="11.5">{esc(k)}</text>'
-            f'<text x="798" y="{y}" class="fg mono" font-size="11.5" text-anchor="end">{esc(v)}</text>'
+            f'<text x="540" y="{y}" class="faint" font-size="11.5">{esc(k)}</text>'
+            f'<text x="820" y="{y}" class="fg mono" font-size="11.5" text-anchor="end">{esc(v)}</text>'
             f"</g>"
         )
 
@@ -436,16 +436,14 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     for idx, (phrase, delay) in enumerate(zip(taglines, tagline_delays)):
         cls = "cycle cycle-first" if idx == 0 else "cycle"
         tagline_els.append(
-            f'<text x="44" y="135" class="{cls}" style="animation-delay:{delay:.1f}s">'
+            f'<text x="30" y="135" class="{cls}" style="animation-delay:{delay:.1f}s">'
             f'<tspan fill="transparent">i build </tspan>'
             f'<tspan class="accent-txt" font-weight="600">{phrase}</tspan>'
             f"</text>"
         )
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jermaine Lockett — Systems and Security">
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
-  .inner {{ fill: {t["card_inner"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
@@ -488,12 +486,10 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   }}
 </style>
 
-<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-
 <!-- Architectural margin ruler -->
 <g aria-hidden="true">
   {"".join(ticks)}
-  <rect class="pip" x="12" y="20" width="4" height="3" rx="1" fill="{t["accent"]}"/>
+  <rect class="pip" x="0" y="20" width="4" height="3" rx="1" fill="{t["accent"]}"/>
 </g>
 
 <!-- Subtle stipple lattice -->
@@ -504,26 +500,26 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
 <!-- Left hero copy -->
 <g>
   <g>
-    <circle class="pulse" cx="48" cy="41" r="3" fill="{t["accent"]}"/>
-    <text x="58" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
+    <circle class="pulse" cx="34" cy="41" r="3" fill="{t["accent"]}"/>
+    <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
   </g>
 
-  <text x="44" y="96" class="fg" font-size="40" font-weight="700" letter-spacing="-0.8">Jermaine Lockett</text>
+  <text x="30" y="96" class="fg" font-size="40" font-weight="700" letter-spacing="-0.8">Jermaine Lockett</text>
 
-  <text x="44" y="135" class="mute" font-size="19">i build</text>
+  <text x="30" y="135" class="mute" font-size="19">i build</text>
   {"".join(tagline_els)}
 
-  <text x="44" y="167" class="mute" font-size="12.5">sysadmin @ ODU  ·  founder @ SimpleFBT  ·  cars, drones &amp; tea</text>
-  <text x="44" y="191" class="faint" font-size="10" letter-spacing="1.2">FROM BARE METAL TO PRODUCTION</text>
+  <text x="30" y="167" class="mute" font-size="12.5">sysadmin @ ODU  ·  founder @ SimpleFBT  ·  cars, drones &amp; tea</text>
+  <text x="30" y="191" class="faint" font-size="10" letter-spacing="1.2">FROM BARE METAL TO PRODUCTION</text>
 </g>
 
 <!-- Right live telemetry card -->
 <g>
-  <rect class="inner" x="514.5" y="22.5" width="303" height="169" rx="8"/>
-  <text x="532" y="46" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
-  <circle class="pulse" cx="761" cy="42.5" r="2.7" fill="{t["accent"]}"/>
-  <text x="798" y="46" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
-  <line class="sep" x1="532" y1="58" x2="798" y2="58"/>
+  <rect class="card" x="520.5" y="18.5" width="319" height="177" rx="10"/>
+  <text x="540" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
+  <circle class="pulse" cx="783" cy="40.5" r="2.7" fill="{t["accent"]}"/>
+  <text x="820" y="44" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
+  <line class="sep" x1="540" y1="57" x2="820" y2="57"/>
 </g>
 {"".join(telemetry_rows)}
 </svg>
