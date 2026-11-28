@@ -3,6 +3,8 @@
 <a href="https://jermainelockett.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img alt="jermainelockett.com" src="assets/link-site-light.svg"></picture></a>&nbsp;
 <a href="https://jermainelockett.com/resume"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-resume-dark.svg"><img alt="resume" src="assets/link-resume-light.svg"></picture></a>
 
+Systems Administrator at **Old Dominion University** running production Linux, Windows, and RKE2 Kubernetes infrastructure for 500+ users while finishing a B.S. in Cybersecurity (CS minor). Founder of **SimpleFBT** (custom VR tracking hardware & PCBs).
+
 <br>
 
 ### selected work
