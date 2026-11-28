@@ -17,4 +17,4 @@ Systems Administrator at **Old Dominion University** running production Linux, W
 
 ### stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg"><img alt="Top languages" src="assets/langs-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="Technical stack — Languages: Go, TypeScript, Python, JavaScript, Bash; Frameworks: SvelteKit, Next.js, Tailwind CSS, Prisma, PostgreSQL; Infra: Linux, Kubernetes, Docker, Proxmox VE, Ansible" src="assets/stack-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg"><img alt="Top languages" src="assets/langs-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="Technical stack" src="assets/stack-light.svg" width="49%"></picture>
