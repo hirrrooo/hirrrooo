@@ -9,7 +9,7 @@ Systems Administrator at **Old Dominion University** running production Linux, W
 
 ### selected work
 
-<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lem-dark.svg"><img alt="LEM — Linux Endpoint Fleet Manager" src="assets/project-lem-light.svg" width="49%"></picture></a>&nbsp;<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-homelab-dark.svg"><img alt="3-Node HA Homelab" src="assets/project-homelab-light.svg" width="49%"></picture></a>
+<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lem-dark.svg"><img alt="LEM — Linux Endpoint Fleet Manager" src="assets/project-lem-light.svg" width="49%"></picture></a>&nbsp;<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-homelab-dark.svg"><img alt="Kubernetes Homelab" src="assets/project-homelab-light.svg" width="49%"></picture></a>
 
 <a href="https://github.com/hirrrooo/pangolin-blueprint-controller"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-pangolin-dark.svg"><img alt="pangolin-blueprint-controller" src="assets/project-pangolin-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/hirrrooo/Better-Extension-Trackers"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-trackers-dark.svg"><img alt="Better-Extension-Trackers" src="assets/project-trackers-light.svg" width="49%"></picture></a>
 

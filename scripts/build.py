@@ -137,7 +137,7 @@ PROJECTS = [
     {
         "slug": "project-homelab",
         "index": "02",
-        "title": "3-Node HA Homelab",
+        "title": "Kubernetes Homelab",
         "lines": [
             "Hardened RKE2 Kubernetes on Proxmox VE with",
             "Ansible, TrueNAS ZFS (RAIDZ2), and Pangolin.",
