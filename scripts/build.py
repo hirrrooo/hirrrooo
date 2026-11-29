@@ -6,7 +6,6 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
-import math
 import os
 import pathlib
 import subprocess
@@ -87,7 +86,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_soft": "rgba(224, 83, 68, 0.16)",
         "tick": "#282e38",
         "tick_major": "#4a5362",
-        "dot": "#6e7787",
         "chip_bg": "#161b23",
         "chip_border": "#2b323d",
         "heat": ["#161b22", "#4d231f", "#803028", "#b53f33", "#e05344"],
@@ -112,7 +110,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_soft": "rgba(207, 68, 54, 0.12)",
         "tick": "#dbd7ce",
         "tick_major": "#b5afa3",
-        "dot": "#9a9488",
         "chip_bg": "#f1efe8",
         "chip_border": "#dcd8cd",
         "heat": ["#ece9e1", "#f0c2bc", "#e38f85", "#d86053", "#cf4436"],
@@ -389,25 +386,6 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
             f'<line x1="0" y1="{y:.1f}" x2="{tw}" y2="{y:.1f}" stroke="{col}" stroke-width="1"/>'
         )
 
-    # Subtle Fibonacci/lattice stipple cluster (callback to ParticleSculpture.svelte)
-    dots = []
-    cx, cy = 452.0, 108.0
-    golden = math.pi * (3.0 - math.sqrt(5.0))
-    for i in range(38):
-        r = 10.0 + math.sqrt(i / 38.0) * 52.0
-        theta = i * golden
-        dx = cx + math.cos(theta) * r * 0.98
-        dy = cy + math.sin(theta) * r * 0.92
-        radius = 1.15 + (i % 3) * 0.35
-        delay = (i * 0.19) % 4.8
-        is_accent = i in (3, 14, 27)
-        fill = t["accent"] if is_accent else t["dot"]
-        cls = "p-accent" if is_accent else "p-dot"
-        dots.append(
-            f'<circle class="{cls}" cx="{dx:.1f}" cy="{dy:.1f}" r="{radius:.2f}" '
-            f'fill="{fill}" style="animation-delay:{delay:.2f}s"/>'
-        )
-
     rows = [
         ("role", "sysadmin @ odu"),
         ("latest", m["latest_repo_name"]),
@@ -420,7 +398,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
         y = 81 + idx * 23
         telemetry_rows.append(
             f"<g>"
-            f'<text x="540" y="{y}" class="faint" font-size="11.5">{esc(k)}</text>'
+            f'<text x="524" y="{y}" class="faint" font-size="11.5">{esc(k)}</text>'
             f'<text x="820" y="{y}" class="fg mono" font-size="11.5" text-anchor="end">{esc(v)}</text>'
             f"</g>"
         )
@@ -454,8 +432,6 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   .cycle-first {{ opacity: 1; }}
   .pip {{ animation: pip-slide 11s ease-in-out infinite; }}
   .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
-  .p-dot {{ opacity: 0.30; animation: dot-breathe 5.2s ease-in-out infinite; }}
-  .p-accent {{ opacity: 0.62; animation: dot-breathe-a 4.4s ease-in-out infinite; }}
   @keyframes cycle {{
     0% {{ opacity: 1; transform: translateY(0); }}
     21% {{ opacity: 1; transform: translateY(0); }}
@@ -471,16 +447,8 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     0%, 100% {{ opacity: 1; }}
     50% {{ opacity: 0.35; }}
   }}
-  @keyframes dot-breathe {{
-    0%, 100% {{ opacity: 0.22; }}
-    50% {{ opacity: 0.60; }}
-  }}
-  @keyframes dot-breathe-a {{
-    0%, 100% {{ opacity: 0.45; }}
-    50% {{ opacity: 0.95; }}
-  }}
   @media (prefers-reduced-motion: reduce) {{
-    .pip, .pulse, .p-dot, .p-accent {{ animation: none; }}
+    .pip, .pulse {{ animation: none; }}
     .cycle {{ animation: none; opacity: 0; }}
     .cycle-first {{ opacity: 1; }}
   }}
@@ -492,11 +460,6 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   <rect class="pip" x="0" y="20" width="4" height="3" rx="1" fill="{t["accent"]}"/>
 </g>
 
-<!-- Subtle stipple lattice -->
-<g aria-hidden="true">
-  {"".join(dots)}
-</g>
-
 <!-- Left hero copy -->
 <g>
   <g>
@@ -504,7 +467,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
   </g>
 
-  <text x="30" y="96" class="fg" font-size="40" font-weight="700" letter-spacing="-0.8">Jermaine Lockett</text>
+  <text x="30" y="97" class="fg" font-size="45" font-weight="700" letter-spacing="-1.0">Jermaine Lockett</text>
 
   <text x="30" y="135" class="mute" font-size="19">i build</text>
   {"".join(tagline_els)}
@@ -515,11 +478,11 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
 
 <!-- Right live telemetry card -->
 <g>
-  <rect class="card" x="520.5" y="18.5" width="319" height="177" rx="10"/>
-  <text x="540" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
+  <rect class="card" x="504.5" y="18.5" width="335" height="177" rx="10"/>
+  <text x="524" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
   <circle class="pulse" cx="783" cy="40.5" r="2.7" fill="{t["accent"]}"/>
   <text x="820" y="44" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
-  <line class="sep" x1="540" y1="57" x2="820" y2="57"/>
+  <line class="sep" x1="524" y1="57" x2="820" y2="57"/>
 </g>
 {"".join(telemetry_rows)}
 </svg>

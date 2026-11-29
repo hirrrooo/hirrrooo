@@ -11,8 +11,6 @@
   .cycle-first { opacity: 1; }
   .pip { animation: pip-slide 11s ease-in-out infinite; }
   .pulse { animation: pulse 2.8s ease-in-out infinite; }
-  .p-dot { opacity: 0.30; animation: dot-breathe 5.2s ease-in-out infinite; }
-  .p-accent { opacity: 0.62; animation: dot-breathe-a 4.4s ease-in-out infinite; }
   @keyframes cycle {
     0% { opacity: 1; transform: translateY(0); }
     21% { opacity: 1; transform: translateY(0); }
@@ -28,16 +26,8 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
   }
-  @keyframes dot-breathe {
-    0%, 100% { opacity: 0.22; }
-    50% { opacity: 0.60; }
-  }
-  @keyframes dot-breathe-a {
-    0%, 100% { opacity: 0.45; }
-    50% { opacity: 0.95; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .pip, .pulse, .p-dot, .p-accent { animation: none; }
+    .pip, .pulse { animation: none; }
     .cycle { animation: none; opacity: 0; }
     .cycle-first { opacity: 1; }
   }
@@ -49,11 +39,6 @@
   <rect class="pip" x="0" y="20" width="4" height="3" rx="1" fill="#cf4436"/>
 </g>
 
-<!-- Subtle stipple lattice -->
-<g aria-hidden="true">
-  <circle class="p-dot" cx="461.8" cy="108.0" r="1.15" fill="#9a9488" style="animation-delay:0.00s"/><circle class="p-dot" cx="438.7" cy="119.5" r="1.50" fill="#9a9488" style="animation-delay:0.19s"/><circle class="p-dot" cx="453.9" cy="87.9" r="1.85" fill="#9a9488" style="animation-delay:0.38s"/><circle class="p-accent" cx="466.7" cy="126.0" r="1.15" fill="#cf4436" style="animation-delay:0.57s"/><circle class="p-dot" cx="426.1" cy="103.7" r="1.50" fill="#9a9488" style="animation-delay:0.76s"/><circle class="p-dot" cx="475.9" cy="93.7" r="1.85" fill="#9a9488" style="animation-delay:0.95s"/><circle class="p-dot" cx="444.2" cy="135.2" r="1.15" fill="#9a9488" style="animation-delay:1.14s"/><circle class="p-dot" cx="437.4" cy="81.6" r="1.50" fill="#9a9488" style="animation-delay:1.33s"/><circle class="p-dot" cx="483.2" cy="118.7" r="1.85" fill="#9a9488" style="animation-delay:1.52s"/><circle class="p-dot" cx="420.0" cy="120.4" r="1.15" fill="#9a9488" style="animation-delay:1.71s"/><circle class="p-dot" cx="467.2" cy="77.4" r="1.50" fill="#9a9488" style="animation-delay:1.90s"/><circle class="p-dot" cx="463.1" cy="141.3" r="1.85" fill="#9a9488" style="animation-delay:2.09s"/><circle class="p-dot" cx="418.7" cy="89.9" r="1.15" fill="#9a9488" style="animation-delay:2.28s"/><circle class="p-dot" cx="490.7" cy="100.0" r="1.50" fill="#9a9488" style="animation-delay:2.47s"/><circle class="p-accent" cx="428.6" cy="139.3" r="1.85" fill="#cf4436" style="animation-delay:2.66s"/><circle class="p-dot" cx="446.6" cy="69.1" r="1.15" fill="#9a9488" style="animation-delay:2.85s"/><circle class="p-dot" cx="484.8" cy="133.9" r="1.50" fill="#9a9488" style="animation-delay:3.04s"/><circle class="p-dot" cx="408.2" cy="109.7" r="1.85" fill="#9a9488" style="animation-delay:3.23s"/><circle class="p-dot" cx="483.8" cy="78.3" r="1.15" fill="#9a9488" style="animation-delay:3.42s"/><circle class="p-dot" cx="449.9" cy="151.0" r="1.50" fill="#9a9488" style="animation-delay:3.61s"/><circle class="p-dot" cx="422.0" cy="74.3" r="1.85" fill="#9a9488" style="animation-delay:3.80s"/><circle class="p-dot" cx="499.3" cy="114.0" r="1.15" fill="#9a9488" style="animation-delay:3.99s"/><circle class="p-dot" cx="412.1" cy="134.0" r="1.50" fill="#9a9488" style="animation-delay:4.18s"/><circle class="p-dot" cx="462.9" cy="62.7" r="1.85" fill="#9a9488" style="animation-delay:4.37s"/><circle class="p-dot" cx="477.0" cy="149.0" r="1.15" fill="#9a9488" style="animation-delay:4.56s"/><circle class="p-dot" cx="403.3" cy="93.4" r="1.50" fill="#9a9488" style="animation-delay:4.75s"/><circle class="p-dot" cx="499.2" cy="87.5" r="1.85" fill="#9a9488" style="animation-delay:0.14s"/><circle class="p-accent" cx="431.6" cy="153.7" r="1.15" fill="#cf4436" style="animation-delay:0.33s"/><circle class="p-dot" cx="433.9" cy="60.7" r="1.50" fill="#9a9488" style="animation-delay:0.52s"/><circle class="p-dot" cx="500.1" cy="131.7" r="1.85" fill="#9a9488" style="animation-delay:0.71s"/><circle class="p-dot" cx="398.7" cy="121.2" r="1.15" fill="#9a9488" style="animation-delay:0.90s"/><circle class="p-dot" cx="482.2" cy="63.9" r="1.50" fill="#9a9488" style="animation-delay:1.09s"/><circle class="p-dot" cx="461.6" cy="160.3" r="1.85" fill="#9a9488" style="animation-delay:1.28s"/><circle class="p-dot" cx="406.7" cy="75.1" r="1.15" fill="#9a9488" style="animation-delay:1.47s"/><circle class="p-dot" cx="509.8" cy="103.5" r="1.50" fill="#9a9488" style="animation-delay:1.66s"/><circle class="p-dot" cx="412.1" cy="148.5" r="1.85" fill="#9a9488" style="animation-delay:1.85s"/><circle class="p-dot" cx="452.3" cy="52.2" r="1.15" fill="#9a9488" style="animation-delay:2.04s"/><circle class="p-dot" cx="492.4" cy="149.8" r="1.50" fill="#9a9488" style="animation-delay:2.23s"/>
-</g>
-
 <!-- Left hero copy -->
 <g>
   <g>
@@ -61,7 +46,7 @@
     <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
   </g>
 
-  <text x="30" y="96" class="fg" font-size="40" font-weight="700" letter-spacing="-0.8">Jermaine Lockett</text>
+  <text x="30" y="97" class="fg" font-size="45" font-weight="700" letter-spacing="-1.0">Jermaine Lockett</text>
 
   <text x="30" y="135" class="mute" font-size="19">i build</text>
   <text x="30" y="135" class="cycle cycle-first" style="animation-delay:0.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-12.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-8.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-4.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">custom vr hardware &amp; pcbs</tspan></text>
@@ -72,11 +57,11 @@
 
 <!-- Right live telemetry card -->
 <g>
-  <rect class="card" x="520.5" y="18.5" width="319" height="177" rx="10"/>
-  <text x="540" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
+  <rect class="card" x="504.5" y="18.5" width="335" height="177" rx="10"/>
+  <text x="524" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
   <circle class="pulse" cx="783" cy="40.5" r="2.7" fill="#cf4436"/>
   <text x="820" y="44" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
-  <line class="sep" x1="540" y1="57" x2="820" y2="57"/>
+  <line class="sep" x1="524" y1="57" x2="820" y2="57"/>
 </g>
-<g><text x="540" y="81" class="faint" font-size="11.5">role</text><text x="820" y="81" class="fg mono" font-size="11.5" text-anchor="end">sysadmin @ odu</text></g><g><text x="540" y="104" class="faint" font-size="11.5">latest</text><text x="820" y="104" class="fg mono" font-size="11.5" text-anchor="end">TakeTheLead</text></g><g><text x="540" y="127" class="faint" font-size="11.5">pushed</text><text x="820" y="127" class="fg mono" font-size="11.5" text-anchor="end">1d ago</text></g><g><text x="540" y="150" class="faint" font-size="11.5">streak</text><text x="820" y="150" class="fg mono" font-size="11.5" text-anchor="end">4d  (best 29d)</text></g><g><text x="540" y="173" class="faint" font-size="11.5">top lang</text><text x="820" y="173" class="fg mono" font-size="11.5" text-anchor="end">Go · 38%</text></g>
+<g><text x="524" y="81" class="faint" font-size="11.5">role</text><text x="820" y="81" class="fg mono" font-size="11.5" text-anchor="end">sysadmin @ odu</text></g><g><text x="524" y="104" class="faint" font-size="11.5">latest</text><text x="820" y="104" class="fg mono" font-size="11.5" text-anchor="end">TakeTheLead</text></g><g><text x="524" y="127" class="faint" font-size="11.5">pushed</text><text x="820" y="127" class="fg mono" font-size="11.5" text-anchor="end">1d ago</text></g><g><text x="524" y="150" class="faint" font-size="11.5">streak</text><text x="820" y="150" class="fg mono" font-size="11.5" text-anchor="end">4d  (best 29d)</text></g><g><text x="524" y="173" class="faint" font-size="11.5">top lang</text><text x="820" y="173" class="fg mono" font-size="11.5" text-anchor="end">Go · 38%</text></g>
 </svg>
