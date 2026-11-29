@@ -10,7 +10,7 @@
 <!-- Top row: title + arrow -->
 <g>
   <text x="22" y="35" class="fg" font-size="16.5" font-weight="600" letter-spacing="-0.2">Kubernetes Homelab</text>
-  <path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="#eda338" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  
 </g>
 <!-- Description -->
 <g>

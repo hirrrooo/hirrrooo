@@ -123,6 +123,7 @@ PROJECTS = [
             "and managing Linux workstations remotely.",
         ],
         "tags": ["Go", "SvelteKit", "K8s"],
+        "linked": False,
     },
     {
         "slug": "project-homelab",
@@ -132,6 +133,7 @@ PROJECTS = [
             "backed by redundant storage and remote access.",
         ],
         "tags": ["Proxmox", "RKE2", "ZFS"],
+        "linked": False,
     },
     {
         "slug": "project-craftpane",

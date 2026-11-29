@@ -9,7 +9,7 @@ Systems Administrator at **Old Dominion University** running production Linux, W
 
 ### selected work
 
-<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lem-dark.svg"><img alt="LEM — Linux Endpoint Fleet Manager" src="assets/project-lem-light.svg" width="49%"></picture></a>&nbsp;<a href="https://jermainelockett.com/#work"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-homelab-dark.svg"><img alt="Kubernetes Homelab" src="assets/project-homelab-light.svg" width="49%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lem-dark.svg"><img alt="LEM — Linux Endpoint Fleet Manager" src="assets/project-lem-light.svg" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-homelab-dark.svg"><img alt="Kubernetes Homelab" src="assets/project-homelab-light.svg" width="49%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-craftpane-dark.svg"><img alt="CraftPane" src="assets/project-craftpane-light.svg" width="49%"></picture>&nbsp;<a href="https://git.hiro.rip/hiro/kioku"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-kioku-dark.svg"><img alt="Kioku" src="assets/project-kioku-light.svg" width="49%"></picture></a>
 
