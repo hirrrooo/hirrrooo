@@ -17,7 +17,7 @@ import urllib.request
 from typing import Any
 
 USERNAME = "hirrrooo"
-SKIP_REPOS = {"hirrrooo", "takethelead"}
+PROFILE_REPO = "hirrrooo"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
@@ -374,7 +374,7 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
     repos = [r for r in (repos_conn.get("nodes") or []) if isinstance(r, dict)]
 
     eligible_repos = [
-        r for r in repos if str(r.get("name") or "").lower() not in SKIP_REPOS
+        r for r in repos if str(r.get("name") or "").lower() != PROFILE_REPO.lower()
     ]
     latest_repo = eligible_repos[0] if eligible_repos else None
 
