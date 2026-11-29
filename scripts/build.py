@@ -490,134 +490,110 @@ def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
 
 def render_stats(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 198
+    w, h = 840, 148
+
+    weeks = m["weeks"][-53:]
+    weekly_avg = round(m["total_contribs"] / max(1, len(weeks)))
+
+    # Aggregate contributions by weekday (Mon..Sun; GitHub weekday 0=Sun..6=Sat)
+    weekday_order = [
+        (1, "mon", "mondays"),
+        (2, "tue", "tuesdays"),
+        (3, "wed", "wednesdays"),
+        (4, "thu", "thursdays"),
+        (5, "fri", "fridays"),
+        (6, "sat", "saturdays"),
+        (0, "sun", "sundays"),
+    ]
+    totals_by_wd: dict[int, int] = {wd: 0 for wd, _, _ in weekday_order}
+    for wk in weeks:
+        for day in wk["contributionDays"]:
+            wd = int(day["weekday"])
+            if wd in totals_by_wd:
+                totals_by_wd[wd] += int(day["contributionCount"])
+
+    max_wd_val = max(totals_by_wd.values()) if totals_by_wd else 1
+    scale_max = max(max_wd_val, 1)
+    peak_wd = max(weekday_order, key=lambda item: totals_by_wd[item[0]])
 
     kpis = [
-        (f"{m['total_contribs']:,}", "contributions (12mo)", True),
-        (str(m["active_days"]), "active days", False),
-        (f"{m['current_streak']}d", "current streak", False),
-        (f"{m['longest_streak']}d", "longest streak", False),
+        (f"{m['total_contribs']:,}", "contributions", True, 24),
+        (str(m["active_days"]), "active days", False, 178),
+        (f"{weekly_avg}/wk", "weekly avg", False, 314),
     ]
     kpi_els = []
-    for idx, (val, label, highlight) in enumerate(kpis):
-        x = 24 + idx * 204
+    for val, label, highlight, x in kpis:
         val_cls = "accent-val" if highlight else "fg"
         kpi_els.append(
             f"<g>"
-            f'<text x="{x}" y="48" class="{val_cls} mono" font-size="26" font-weight="600">{esc(val)}</text>'
-            f'<text x="{x}" y="68" class="mute" font-size="11.5">{esc(label)}</text>'
+            f'<text x="{x}" y="76" class="{val_cls} mono" font-size="26" font-weight="600">{esc(val)}</text>'
+            f'<text x="{x}" y="97" class="mute" font-size="11.5">{esc(label)}</text>'
             f"</g>"
         )
 
-    # Smooth weekly contribution cadence sparkline (replaces redundant 12-month square grid)
-    weeks = m["weeks"][-53:]
-    totals = [sum(int(d["contributionCount"]) for d in wk["contributionDays"]) for wk in weeks]
-    max_wk = max(totals) if totals else 1
-    scale_max = max(max_wk, 1)
-    n = len(totals)
+    # 7 vertical capsule bars (Mon..Sun) on right half
+    bar_x0 = 496.0
+    bar_w = 26.0
+    bar_gap = 23.0
+    track_y = 44.0
+    track_h = 62.0
+    bar_base_y = track_y + track_h
+    muted_op = "0.36" if theme_name == "dark" else "0.42"
+    bars_svg = []
 
-    x_left, x_right = 24.0, 816.0
-    y_top, y_bot = 114.0, 164.0
-    step_x = (x_right - x_left) / max(1, n - 1)
-    xs = [x_left + i * step_x for i in range(n)]
-    ys = [y_bot - (v / scale_max) * (y_bot - y_top) for v in totals]
+    for idx, (wd, short_lbl, _) in enumerate(weekday_order):
+        bx = bar_x0 + idx * (bar_w + bar_gap)
+        val = totals_by_wd[wd]
+        is_peak = val == max_wd_val and max_wd_val > 0
+        fill_h = max(6.0, (val / scale_max) * track_h) if val > 0 else 0.0
+        fill_y = bar_base_y - fill_h
+        lbl_cls = "fg mono" if is_peak else "faint"
+        bar_cls = ' class="peak-bar"' if is_peak else ""
+        fill_op = "1" if is_peak else muted_op
 
-    # Monotonic cubic Hermite spline (Fritsch-Carlson) for smooth, overshoot-free curve
-    if n >= 2:
-        slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
-        tangents = [0.0] * n
-        tangents[0] = slopes[0]
-        tangents[-1] = slopes[-1]
-        for i in range(1, n - 1):
-            if slopes[i - 1] * slopes[i] <= 0:
-                tangents[i] = 0.0
-            else:
-                avg = (slopes[i - 1] + slopes[i]) * 0.5
-                limit = 2.0 * min(abs(slopes[i - 1]), abs(slopes[i]))
-                tangents[i] = max(-limit, min(limit, avg))
+        fill_rect = (
+            f'<rect{bar_cls} x="{bx:.1f}" y="{fill_y:.1f}" width="{bar_w:.1f}" '
+            f'height="{fill_h:.1f}" rx="4.5" fill="{t["accent"]}" fill-opacity="{fill_op}"/>'
+            if fill_h > 0
+            else ""
+        )
+        bars_svg.append(
+            f"<g>"
+            f'<rect x="{bx:.1f}" y="{track_y:.1f}" width="{bar_w:.1f}" height="{track_h:.1f}" '
+            f'rx="4.5" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
+            f"{fill_rect}"
+            f'<text x="{bx + bar_w / 2:.1f}" y="126" class="{lbl_cls}" font-size="10" '
+            f'text-anchor="middle">{short_lbl}</text>'
+            f"</g>"
+        )
 
-        line_parts = [f"M{xs[0]:.1f},{ys[0]:.1f}"]
-        for i in range(n - 1):
-            dx = xs[i + 1] - xs[i]
-            c1x = xs[i] + dx / 3.0
-            c1y = max(y_top, min(y_bot, ys[i] + tangents[i] * dx / 3.0))
-            c2x = xs[i + 1] - dx / 3.0
-            c2y = max(y_top, min(y_bot, ys[i + 1] - tangents[i + 1] * dx / 3.0))
-            line_parts.append(
-                f"C{c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {xs[i + 1]:.1f},{ys[i + 1]:.1f}"
-            )
-        line_d = " ".join(line_parts)
-        area_d = f"{line_d} L{xs[-1]:.1f},{y_bot:.1f} L{xs[0]:.1f},{y_bot:.1f} Z"
-    else:
-        line_d = f"M{x_left:.1f},{y_bot:.1f} L{x_right:.1f},{y_bot:.1f}"
-        area_d = f"{line_d} Z"
-
-    # Month ticks aligned to actual week boundaries
-    month_labels = []
-    seen_month = ""
-    last_lbl_x = -999.0
-    for i, wk in enumerate(weeks):
-        days = wk["contributionDays"]
-        if not days:
-            continue
-        d_obj = dt.date.fromisoformat(days[0]["date"])
-        if i == 0 and d_obj.day > 15:
-            seen_month = d_obj.strftime("%Y-%m")
-            continue
-        ym = d_obj.strftime("%Y-%m")
-        if ym != seen_month:
-            seen_month = ym
-            if xs[i] - last_lbl_x >= 46.0 and xs[i] <= x_right - 26.0:
-                month_labels.append(
-                    f'<text x="{xs[i]:.1f}" y="182" class="faint" font-size="9.5">{d_obj.strftime("%b").lower()}</text>'
-                )
-                last_lbl_x = xs[i]
-
-    # Latest point marker
-    end_x, end_y = (xs[-1], ys[-1]) if n else (x_right, y_bot)
-    fill_top_op = "0.26" if theme_name == "dark" else "0.20"
-    y_mid = (y_top + y_bot) * 0.5
-    grad_id = f"cadence-grad-{theme_name}"
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contribution activity">
-<defs>
-  <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{fill_top_op}"/>
-    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>
-  </linearGradient>
-</defs>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contribution activity and weekday rhythm">
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
-  .grid {{ stroke: {t["sep"]}; stroke-width: 1; stroke-dasharray: 2 4; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .accent-val {{ fill: {t["accent"]}; font-family: {MONO}; }}
   .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
   .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
   .mono {{ font-family: {MONO}; }}
-  .halo {{ animation: ping 3s ease-in-out infinite; }}
-  @keyframes ping {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 0.10; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .halo {{ animation: none; }} }}
+  .peak-bar {{ animation: breathe 4.2s ease-in-out infinite; }}
+  @keyframes breathe {{ 0%, 100% {{ fill-opacity: 1; }} 50% {{ fill-opacity: 0.76; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .peak-bar {{ animation: none; }} }}
 </style>
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
 
+<!-- Left: 12-month headline KPIs -->
+<text x="24" y="29" class="faint" font-size="10" letter-spacing="1.2">ACTIVITY  ·  12 MONTHS</text>
 {"".join(kpi_els)}
-<line class="sep" x1="24" y1="82" x2="816" y2="82"/>
+<text x="24" y="126" class="faint" font-size="10">most active: {esc(peak_wd[2])}  ·  updated {esc(m["updated_label"])}</text>
 
-<text x="24" y="101" class="faint" font-size="10" letter-spacing="1.2">WEEKLY CADENCE</text>
-<text x="816" y="101" class="faint" font-size="10" text-anchor="end">peak {max_wk}/wk  ·  updated {esc(m["updated_label"])}</text>
+<line class="sep" x1="466" y1="22" x2="466" y2="126"/>
 
-<line class="grid" x1="24" y1="{y_mid:.1f}" x2="816" y2="{y_mid:.1f}"/>
-<line class="sep" x1="24" y1="{y_bot:.1f}" x2="816" y2="{y_bot:.1f}"/>
-
-<path d="{area_d}" fill="url(#{grad_id})"/>
-<path d="{line_d}" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-<circle class="halo" cx="{end_x:.1f}" cy="{end_y:.1f}" r="6" fill="{t["accent"]}"/>
-<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.8" fill="{t["accent"]}"/>
-
-{"".join(month_labels)}
+<!-- Right: Mon-Sun weekday rhythm bars -->
+<text x="496" y="29" class="faint" font-size="10" letter-spacing="1.2">WEEKDAY RHYTHM</text>
+<text x="816" y="29" class="faint" font-size="10" text-anchor="end">{peak_wd[1]} · {max_wd_val}</text>
+{"".join(bars_svg)}
 </svg>
 """
 
