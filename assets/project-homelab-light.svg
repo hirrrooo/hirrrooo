@@ -15,7 +15,7 @@
 <g>
   <text x="22" y="34" class="faint" font-size="10.5">02</text>
   <text x="44" y="35" class="fg" font-size="16.5" font-weight="600" letter-spacing="-0.2">3-Node HA Homelab</text>
-  <path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="#cf4436" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="#c47a12" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 
 <!-- Description -->
@@ -27,6 +27,6 @@
 <!-- Bottom tags & metadata -->
 <g>
   <rect x="22.0" y="106" width="60.8" height="21" rx="5" fill="#f1efe8" stroke="#dcd8cd" stroke-width="1"/><text x="52.4" y="120" fill="#5e5a54" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">Proxmox</text><rect x="88.8" y="106" width="41.6" height="21" rx="5" fill="#f1efe8" stroke="#dcd8cd" stroke-width="1"/><text x="109.6" y="120" fill="#5e5a54" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">RKE2</text><rect x="136.4" y="106" width="35.2" height="21" rx="5" fill="#f1efe8" stroke="#dcd8cd" stroke-width="1"/><text x="154.0" y="120" fill="#5e5a54" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">ZFS</text>
-  <circle class="pulse" cx="296.5" cy="116.5" r="2.5" fill="#cf4436"/><text x="390" y="120" fill="#8c877f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" text-anchor="end">write-up soon</text>
+  <circle class="pulse" cx="296.5" cy="116.5" r="2.5" fill="#c47a12"/><text x="390" y="120" fill="#8c877f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" text-anchor="end">write-up soon</text>
 </g>
 </svg>

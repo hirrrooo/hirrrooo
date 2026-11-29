@@ -6,10 +6,9 @@
   .mute { fill: #9399a3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .faint { fill: #6b727d; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-  .accent-txt { fill: #e05344; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .accent-txt { fill: #eda338; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .cycle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 22px; opacity: 0; animation: cycle 16s ease-in-out infinite; }
   .cycle-first { opacity: 1; }
-  .pulse { animation: pulse 2.8s ease-in-out infinite; }
   @keyframes cycle {
     0% { opacity: 0; }
     2.5% { opacity: 1; }
@@ -17,12 +16,7 @@
     23.5% { opacity: 0; }
     100% { opacity: 0; }
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .pulse { animation: none; }
     .cycle { animation: none; opacity: 0; }
     .cycle-first { opacity: 1; }
   }
@@ -38,12 +32,10 @@
   <text x="2" y="156" class="cycle cycle-first" style="animation-delay:-0.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-12.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-8.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-4.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">custom vr hardware &amp; pcbs</tspan></text>
 </g>
 
-<!-- Right live telemetry card -->
+<!-- Right about card -->
 <g>
   <rect class="card" x="504.5" y="10.5" width="335" height="175" rx="10"/>
-  <text x="524" y="36" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
-  <circle class="pulse" cx="783" cy="32.5" r="2.7" fill="#e05344"/>
-  <text x="820" y="36" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
+  <text x="524" y="37" class="mute" font-size="12">a bit about me!</text>
   <line class="sep" x1="524" y1="49" x2="820" y2="49"/>
 </g>
 <g><text x="524" y="73" class="faint" font-size="11.5">role</text><text x="820" y="73" class="fg mono" font-size="11.5" text-anchor="end">sysadmin @ odu</text></g><g><text x="524" y="96" class="faint" font-size="11.5">latest</text><text x="820" y="96" class="fg mono" font-size="11.5" text-anchor="end">TakeTheLead</text></g><g><text x="524" y="119" class="faint" font-size="11.5">pushed</text><text x="820" y="119" class="fg mono" font-size="11.5" text-anchor="end">1d ago</text></g><g><text x="524" y="142" class="faint" font-size="11.5">streak</text><text x="820" y="142" class="fg mono" font-size="11.5" text-anchor="end">4d  (best 29d)</text></g><g><text x="524" y="165" class="faint" font-size="11.5">top lang</text><text x="820" y="165" class="fg mono" font-size="11.5" text-anchor="end">Go · 38%</text></g>

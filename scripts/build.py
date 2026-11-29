@@ -82,17 +82,17 @@ THEMES: dict[str, dict[str, Any]] = {
         "fg": "#f0efe9",
         "mute": "#9399a3",
         "faint": "#6b727d",
-        "accent": "#e05344",
-        "accent_soft": "rgba(224, 83, 68, 0.16)",
+        "accent": "#eda338",
+        "accent_soft": "rgba(237, 163, 56, 0.16)",
         "chip_bg": "#161b23",
         "chip_border": "#2b323d",
-        "heat": ["#161b22", "#4d231f", "#803028", "#b53f33", "#e05344"],
+        "heat": ["#161b22", "#4a361a", "#7f5822", "#b77c2d", "#eda338"],
         "lang_palette": [
-            "#e05344",
+            "#eda338",
             "#5893d4",
             "#9b7bd4",
             "#4da6a0",
-            "#d19a52",
+            "#e06c60",
             "#76808f",
         ],
     },
@@ -104,17 +104,17 @@ THEMES: dict[str, dict[str, Any]] = {
         "fg": "#191715",
         "mute": "#5e5a54",
         "faint": "#8c877f",
-        "accent": "#cf4436",
-        "accent_soft": "rgba(207, 68, 54, 0.12)",
+        "accent": "#c47a12",
+        "accent_soft": "rgba(196, 122, 18, 0.12)",
         "chip_bg": "#f1efe8",
         "chip_border": "#dcd8cd",
-        "heat": ["#ece9e1", "#f0c2bc", "#e38f85", "#d86053", "#cf4436"],
+        "heat": ["#ece9e1", "#f3dfb9", "#e9be72", "#d99b3a", "#c47a12"],
         "lang_palette": [
-            "#cf4436",
+            "#c47a12",
             "#3a76c0",
             "#8462ba",
             "#2f857e",
-            "#b57b2f",
+            "#cf5b50",
             "#8c877f",
         ],
     },
@@ -411,7 +411,6 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   .accent-txt {{ fill: {t["accent"]}; font-family: {SANS}; }}
   .cycle {{ font-family: {SANS}; font-size: 22px; opacity: 0; animation: cycle 16s ease-in-out infinite; }}
   .cycle-first {{ opacity: 1; }}
-  .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
   @keyframes cycle {{
     0% {{ opacity: 0; }}
     2.5% {{ opacity: 1; }}
@@ -419,12 +418,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     23.5% {{ opacity: 0; }}
     100% {{ opacity: 0; }}
   }}
-  @keyframes pulse {{
-    0%, 100% {{ opacity: 1; }}
-    50% {{ opacity: 0.35; }}
-  }}
   @media (prefers-reduced-motion: reduce) {{
-    .pulse {{ animation: none; }}
     .cycle {{ animation: none; opacity: 0; }}
     .cycle-first {{ opacity: 1; }}
   }}
@@ -440,12 +434,10 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   {"".join(tagline_els)}
 </g>
 
-<!-- Right live telemetry card -->
+<!-- Right about card -->
 <g>
   <rect class="card" x="504.5" y="10.5" width="335" height="175" rx="10"/>
-  <text x="524" y="36" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
-  <circle class="pulse" cx="783" cy="32.5" r="2.7" fill="{t["accent"]}"/>
-  <text x="820" y="36" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
+  <text x="524" y="37" class="mute" font-size="12">a bit about me!</text>
   <line class="sep" x1="524" y1="49" x2="820" y2="49"/>
 </g>
 {"".join(telemetry_rows)}
