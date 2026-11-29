@@ -311,7 +311,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "now": now,
-        "updated_label": now.strftime("%b %d, %Y").lower().replace(" 0", " "),
         "total_contribs": total_contribs,
         "active_days": active_days,
         "current_streak": current_streak,
@@ -586,13 +585,12 @@ def render_stats(theme_name: str, m: dict[str, Any]) -> str:
 <!-- Left: 12-month headline KPIs -->
 <text x="24" y="29" class="faint" font-size="10" letter-spacing="1.2">ACTIVITY  ·  12 MONTHS</text>
 {"".join(kpi_els)}
-<text x="24" y="126" class="faint" font-size="10">most active: {esc(peak_wd[2])}  ·  updated {esc(m["updated_label"])}</text>
+<text x="24" y="126" class="faint" font-size="10">most active: {esc(peak_wd[2])}</text>
 
 <line class="sep" x1="466" y1="22" x2="466" y2="126"/>
 
 <!-- Right: Mon-Sun weekday rhythm bars -->
 <text x="496" y="29" class="faint" font-size="10" letter-spacing="1.2">WEEKDAY RHYTHM</text>
-<text x="816" y="29" class="faint" font-size="10" text-anchor="end">{peak_wd[1]} · {max_wd_val}</text>
 {"".join(bars_svg)}
 </svg>
 """
