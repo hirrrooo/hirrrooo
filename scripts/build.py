@@ -295,6 +295,7 @@ def _graphql_request(
 def fetch_github_data() -> dict[str, Any]:
     token = get_token()
     cursor: str | None = None
+    seen_cursors: set[str] = set()
     merged_user: dict[str, Any] | None = None
     all_nodes: list[dict[str, Any]] = []
     total_count = 0
@@ -317,10 +318,13 @@ def fetch_github_data() -> dict[str, Any]:
         page_info = repos_conn.get("pageInfo") or {}
         if not page_info.get("hasNextPage"):
             break
-        cursor = page_info.get("endCursor")
-        if not cursor:
-            break
-
+        next_cursor = page_info.get("endCursor")
+        if not isinstance(next_cursor, str) or not next_cursor:
+            raise RuntimeError("GraphQL pagination error: hasNextPage is true but endCursor is missing")
+        if next_cursor in seen_cursors:
+            raise RuntimeError(f"GraphQL pagination error: repeating endCursor {next_cursor!r}")
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
     assert merged_user is not None
     return merged_user
 
@@ -664,11 +668,12 @@ def render_activity(theme_name: str, m: dict[str, Any]) -> str:
         lx = col_xs[idx % 3]
         ly = row_ys[idx // 3]
         pct_str = f"{pct:.1f}%"
+        display_name = truncate(name, 22)
         legend_els.append(
             f"<g>"
             f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.5" fill="{col}"/>'
             f'<text x="{lx + 14}" y="{ly}" class="fg mono" font-size="11.5">'
-            f'{esc(name)}<tspan class="faint" dx="8">{esc(pct_str)}</tspan>'
+            f'{esc(display_name)}<tspan class="faint" dx="8">{esc(pct_str)}</tspan>'
             f"</text>"
             f"</g>"
         )
