@@ -84,8 +84,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "faint": "#6b727d",
         "accent": "#e05344",
         "accent_soft": "rgba(224, 83, 68, 0.16)",
-        "tick": "#282e38",
-        "tick_major": "#4a5362",
         "chip_bg": "#161b23",
         "chip_border": "#2b323d",
         "heat": ["#161b22", "#4d231f", "#803028", "#b53f33", "#e05344"],
@@ -108,8 +106,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "faint": "#8c877f",
         "accent": "#cf4436",
         "accent_soft": "rgba(207, 68, 54, 0.12)",
-        "tick": "#dbd7ce",
-        "tick_major": "#b5afa3",
         "chip_bg": "#f1efe8",
         "chip_border": "#dcd8cd",
         "heat": ["#ece9e1", "#f0c2bc", "#e38f85", "#d86053", "#cf4436"],
@@ -370,22 +366,7 @@ def mono_pill_width(label: str, font_px: float = 11.0, pad_x: float = 9.0) -> fl
 
 def render_header(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 214
-
-    # Left architectural ruler ticks (matching jermainelockett.com's margin ruler)
-    ticks = []
-    for i in range(19):
-        y = 20 + i * 9.5
-        if i % 6 == 0:
-            tw, col = 14, t["tick_major"]
-        elif i % 3 == 0:
-            tw, col = 9, t["tick"]
-        else:
-            tw, col = 5, t["tick"]
-        ticks.append(
-            f'<line x1="0" y1="{y:.1f}" x2="{tw}" y2="{y:.1f}" stroke="{col}" stroke-width="1"/>'
-        )
-
+    w, h = 840, 196
     rows = [
         ("role", "sysadmin @ odu"),
         ("latest", m["latest_repo_name"]),
@@ -395,7 +376,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     ]
     telemetry_rows = []
     for idx, (k, v) in enumerate(rows):
-        y = 81 + idx * 23
+        y = 73 + idx * 23
         telemetry_rows.append(
             f"<g>"
             f'<text x="524" y="{y}" class="faint" font-size="11.5">{esc(k)}</text>'
@@ -414,7 +395,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     for idx, (phrase, delay) in enumerate(zip(taglines, tagline_delays)):
         cls = "cycle cycle-first" if idx == 0 else "cycle"
         tagline_els.append(
-            f'<text x="30" y="135" class="{cls}" style="animation-delay:{delay:.1f}s">'
+            f'<text x="2" y="156" class="{cls}" style="animation-delay:{delay:.1f}s">'
             f'<tspan fill="transparent">i build </tspan>'
             f'<tspan class="accent-txt" font-weight="600">{phrase}</tspan>'
             f"</text>"
@@ -428,9 +409,8 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
   .mono {{ font-family: {MONO}; }}
   .accent-txt {{ fill: {t["accent"]}; font-family: {SANS}; }}
-  .cycle {{ font-family: {SANS}; font-size: 19px; opacity: 0; animation: cycle 16s ease-in-out infinite; }}
+  .cycle {{ font-family: {SANS}; font-size: 22px; opacity: 0; animation: cycle 16s ease-in-out infinite; }}
   .cycle-first {{ opacity: 1; }}
-  .pip {{ animation: pip-slide 11s ease-in-out infinite; }}
   .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
   @keyframes cycle {{
     0% {{ opacity: 0; }}
@@ -439,47 +419,34 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     23.5% {{ opacity: 0; }}
     100% {{ opacity: 0; }}
   }}
-  @keyframes pip-slide {{
-    0%, 100% {{ transform: translateY(0px); }}
-    50% {{ transform: translateY(152px); }}
-  }}
   @keyframes pulse {{
     0%, 100% {{ opacity: 1; }}
     50% {{ opacity: 0.35; }}
   }}
   @media (prefers-reduced-motion: reduce) {{
-    .pip, .pulse {{ animation: none; }}
+    .pulse {{ animation: none; }}
     .cycle {{ animation: none; opacity: 0; }}
     .cycle-first {{ opacity: 1; }}
   }}
 </style>
 
-<!-- Architectural margin ruler -->
-<g aria-hidden="true">
-  {"".join(ticks)}
-  <rect class="pip" x="0" y="20" width="4" height="3" rx="1" fill="{t["accent"]}"/>
-</g>
-
 <!-- Left hero copy -->
 <g>
-  <text x="30" y="46" class="mute" font-size="16">hey, i&apos;m</text>
+  <text x="2" y="48" class="mute" font-size="18">hey, i&apos;m</text>
 
-  <text x="30" y="102" class="fg" font-size="56" font-weight="700" letter-spacing="-1.4">hiro</text>
+  <text x="0" y="114" class="fg" font-size="72" font-weight="700" letter-spacing="-2.0">hiro</text>
 
-  <text x="30" y="135" class="mute" font-size="19">i build</text>
+  <text x="2" y="156" class="mute" font-size="22">i build</text>
   {"".join(tagline_els)}
-
-  <text x="30" y="167" class="mute" font-size="12.5">sysadmin @ ODU  ·  founder @ SimpleFBT  ·  cars, drones &amp; tea</text>
-  <text x="30" y="191" class="faint" font-size="10" letter-spacing="1.2">FROM BARE METAL TO PRODUCTION</text>
 </g>
 
 <!-- Right live telemetry card -->
 <g>
-  <rect class="card" x="504.5" y="18.5" width="335" height="177" rx="10"/>
-  <text x="524" y="44" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
-  <circle class="pulse" cx="783" cy="40.5" r="2.7" fill="{t["accent"]}"/>
-  <text x="820" y="44" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
-  <line class="sep" x1="524" y1="57" x2="820" y2="57"/>
+  <rect class="card" x="504.5" y="10.5" width="335" height="175" rx="10"/>
+  <text x="524" y="36" class="faint" font-size="10.5" letter-spacing="1.2">NODE // HIRRROOO</text>
+  <circle class="pulse" cx="783" cy="32.5" r="2.7" fill="{t["accent"]}"/>
+  <text x="820" y="36" class="faint" font-size="10" text-anchor="end" letter-spacing="1">LIVE</text>
+  <line class="sep" x1="524" y1="49" x2="820" y2="49"/>
 </g>
 {"".join(telemetry_rows)}
 </svg>
