@@ -462,10 +462,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
 
 <!-- Left hero copy -->
 <g>
-  <g>
-    <circle class="pulse" cx="34" cy="41" r="3" fill="{t["accent"]}"/>
-    <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
-  </g>
+  <text x="30" y="46" class="mute" font-size="16">hey, i&apos;m</text>
 
   <text x="30" y="102" class="fg" font-size="56" font-weight="700" letter-spacing="-1.4">hiro</text>
 
