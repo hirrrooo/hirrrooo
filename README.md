@@ -19,9 +19,7 @@ Systems Administrator at **Old Dominion University** running production Linux, W
 
 ### activity
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub contribution activity" src="assets/stats-light.svg" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg"><img alt="Top languages" src="assets/langs-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="GitHub activity, weekday rhythm, and top languages" src="assets/activity-light.svg" width="100%"></picture>
 
 <br>
 

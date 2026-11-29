@@ -487,9 +487,9 @@ def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
 """
 
 
-def render_stats(theme_name: str, m: dict[str, Any]) -> str:
+def render_activity(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 148
+    w, h = 840, 218
 
     weeks = m["weeks"][-53:]
     weekly_avg = round(m["total_contribs"] / max(1, len(weeks)))
@@ -516,35 +516,34 @@ def render_stats(theme_name: str, m: dict[str, Any]) -> str:
     peak_wd = max(weekday_order, key=lambda item: totals_by_wd[item[0]])
 
     kpis = [
-        (f"{m['total_contribs']:,}", "contributions", True, 24),
-        (str(m["active_days"]), "active days", False, 178),
-        (f"{weekly_avg}/wk", "weekly avg", False, 314),
+        (f"{m['total_contribs']:,}", "contributions", True, 0),
+        (str(m["active_days"]), "active days", False, 158),
+        (f"{weekly_avg}/wk", "weekly avg", False, 298),
     ]
     kpi_els = []
     for val, label, highlight, x in kpis:
         val_cls = "accent-val" if highlight else "fg"
         kpi_els.append(
             f"<g>"
-            f'<text x="{x}" y="76" class="{val_cls} mono" font-size="26" font-weight="600">{esc(val)}</text>'
-            f'<text x="{x}" y="97" class="mute" font-size="11.5">{esc(label)}</text>'
+            f'<text x="{x}" y="70" class="{val_cls} mono" font-size="27" font-weight="600">{esc(val)}</text>'
+            f'<text x="{x}" y="91" class="mute" font-size="11.5">{esc(label)}</text>'
             f"</g>"
         )
 
-    # 7 vertical capsule bars (Mon..Sun) on right half
-    bar_x0 = 496.0
-    bar_w = 26.0
-    bar_gap = 23.0
-    track_y = 44.0
-    track_h = 62.0
-    bar_base_y = track_y + track_h
-    muted_op = "0.36" if theme_name == "dark" else "0.42"
+    # 7 floating vertical bars (Mon..Sun) on a clean baseline (no card/capsule boxes)
+    bar_x0 = 486.0
+    bar_w = 28.0
+    bar_gap = 26.0
+    bar_max_h = 56.0
+    bar_base_y = 98.0
+    muted_op = "0.34" if theme_name == "dark" else "0.40"
     bars_svg = []
 
     for idx, (wd, short_lbl, _) in enumerate(weekday_order):
         bx = bar_x0 + idx * (bar_w + bar_gap)
         val = totals_by_wd[wd]
         is_peak = val == max_wd_val and max_wd_val > 0
-        fill_h = max(6.0, (val / scale_max) * track_h) if val > 0 else 0.0
+        fill_h = max(5.0, (val / scale_max) * bar_max_h) if val > 0 else 0.0
         fill_y = bar_base_y - fill_h
         lbl_cls = "fg mono" if is_peak else "faint"
         bar_cls = ' class="peak-bar"' if is_peak else ""
@@ -552,23 +551,65 @@ def render_stats(theme_name: str, m: dict[str, Any]) -> str:
 
         fill_rect = (
             f'<rect{bar_cls} x="{bx:.1f}" y="{fill_y:.1f}" width="{bar_w:.1f}" '
-            f'height="{fill_h:.1f}" rx="4.5" fill="{t["accent"]}" fill-opacity="{fill_op}"/>'
+            f'height="{fill_h:.1f}" rx="3.5" fill="{t["accent"]}" fill-opacity="{fill_op}"/>'
             if fill_h > 0
             else ""
         )
         bars_svg.append(
             f"<g>"
-            f'<rect x="{bx:.1f}" y="{track_y:.1f}" width="{bar_w:.1f}" height="{track_h:.1f}" '
-            f'rx="4.5" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
             f"{fill_rect}"
-            f'<text x="{bx + bar_w / 2:.1f}" y="126" class="{lbl_cls}" font-size="10" '
+            f'<text x="{bx + bar_w / 2:.1f}" y="116" class="{lbl_cls}" font-size="10" '
             f'text-anchor="middle">{short_lbl}</text>'
             f"</g>"
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contribution activity and weekday rhythm">
+    # Bottom band: top languages bar + proportionally spaced legend
+    langs = m["top_langs"]
+    palette = t["lang_palette"]
+    bar_x = 0.0
+    bar_w_lang = 840.0
+    gap = 2.5
+    n = len(langs)
+    usable_w = bar_w_lang - gap * max(0, n - 1)
+
+    segs = []
+    cur_x = bar_x
+    for idx, (name, pct) in enumerate(langs):
+        seg_w = max(4.0, usable_w * (pct / 100.0))
+        if idx == n - 1:
+            seg_w = max(4.0, bar_x + bar_w_lang - cur_x)
+        col = palette[idx % len(palette)]
+        segs.append(
+            f'<rect x="{cur_x:.2f}" y="170" width="{seg_w:.2f}" height="7" rx="2" fill="{col}"/>'
+        )
+        cur_x += seg_w + gap
+
+    item_widths = []
+    for name, pct in langs:
+        pct_str = f"{pct:.1f}%"
+        name_w = len(name) * 7.0
+        pct_w = len(pct_str) * 6.7
+        item_widths.append(14.0 + name_w + 6.0 + pct_w)
+    total_items_w = sum(item_widths)
+    extra_gap = max(14.0, (bar_w_lang - total_items_w) / max(1, n - 1)) if n > 1 else 0.0
+
+    legend_els = []
+    lx = bar_x
+    for idx, (name, pct) in enumerate(langs):
+        col = palette[idx % len(palette)]
+        pct_str = f"{pct:.1f}%"
+        name_w = len(name) * 7.0
+        legend_els.append(
+            f"<g>"
+            f'<circle cx="{lx + 4:.1f}" cy="197" r="3.5" fill="{col}"/>'
+            f'<text x="{lx + 14:.1f}" y="201" class="fg mono" font-size="11.5">{esc(name)}</text>'
+            f'<text x="{lx + 14 + name_w + 6:.1f}" y="201" class="faint" font-size="11">{pct_str}</text>'
+            f"</g>"
+        )
+        lx += item_widths[idx] + extra_gap
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub activity, weekday rhythm, and top languages">
 <style>
-  .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .accent-val {{ fill: {t["accent"]}; font-family: {MONO}; }}
@@ -580,88 +621,32 @@ def render_stats(theme_name: str, m: dict[str, Any]) -> str:
   @media (prefers-reduced-motion: reduce) {{ .peak-bar {{ animation: none; }} }}
 </style>
 
-<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+<line class="sep" x1="0" y1="0.5" x2="{w}" y2="0.5"/>
 
-<!-- Left: 12-month headline KPIs -->
-<text x="24" y="29" class="faint" font-size="10" letter-spacing="1.2">ACTIVITY  ·  12 MONTHS</text>
+<!-- Top left: 12-month headline KPIs -->
+<text x="0" y="25" class="faint" font-size="10" letter-spacing="1.2">12 MONTHS</text>
 {"".join(kpi_els)}
-<text x="24" y="126" class="faint" font-size="10">most active: {esc(peak_wd[2])}</text>
+<text x="0" y="116" class="faint" font-size="10">most active: {esc(peak_wd[2])}</text>
 
-<line class="sep" x1="466" y1="22" x2="466" y2="126"/>
+<line class="sep" x1="454" y1="16" x2="454" y2="118"/>
 
-<!-- Right: Mon-Sun weekday rhythm bars -->
-<text x="496" y="29" class="faint" font-size="10" letter-spacing="1.2">WEEKDAY RHYTHM</text>
+<!-- Top right: floating Mon-Sun rhythm bars on baseline -->
+<text x="486" y="25" class="faint" font-size="10" letter-spacing="1.2">WEEKDAY RHYTHM</text>
+<line class="sep" x1="486" y1="98.5" x2="{w}" y2="98.5"/>
 {"".join(bars_svg)}
-</svg>
-"""
 
+<line class="sep" x1="0" y1="136.5" x2="{w}" y2="136.5"/>
 
-def render_langs(theme_name: str, m: dict[str, Any]) -> str:
-    t = THEMES[theme_name]
-    w, h = 840, 108
-    langs = m["top_langs"]
-    palette = t["lang_palette"]
+<!-- Bottom: top languages -->
+<text x="0" y="157" class="faint" font-size="10" letter-spacing="1.2">TOP LANGUAGES</text>
+<text x="{w}" y="157" class="faint" font-size="10" text-anchor="end">public source repos</text>
 
-    bar_x = 24.0
-    bar_w = 792.0
-    gap = 2.0
-    n = len(langs)
-    usable_w = bar_w - gap * max(0, n - 1)
-
-    segs = []
-    cur_x = bar_x
-    for idx, (name, pct) in enumerate(langs):
-        seg_w = max(4.0, usable_w * (pct / 100.0))
-        if idx == n - 1:
-            seg_w = max(4.0, bar_x + bar_w - cur_x)
-        col = palette[idx % len(palette)]
-        segs.append(
-            f'<rect x="{cur_x:.2f}" y="44" width="{seg_w:.2f}" height="8" rx="2" fill="{col}"/>'
-        )
-        cur_x += seg_w + gap
-
-    # Distribute legend items proportionally by measured width across bar_w
-    item_widths = []
-    for name, pct in langs:
-        pct_str = f"{pct:.1f}%"
-        name_w = len(name) * 7.0
-        pct_w = len(pct_str) * 6.7
-        item_widths.append(14.0 + name_w + 6.0 + pct_w)
-    total_items_w = sum(item_widths)
-    extra_gap = max(14.0, (bar_w - total_items_w) / max(1, n - 1)) if n > 1 else 0.0
-
-    legend_els = []
-    lx = bar_x
-    for idx, (name, pct) in enumerate(langs):
-        col = palette[idx % len(palette)]
-        pct_str = f"{pct:.1f}%"
-        name_w = len(name) * 7.0
-        legend_els.append(
-            f"<g>"
-            f'<circle cx="{lx + 4:.1f}" cy="79" r="3.5" fill="{col}"/>'
-            f'<text x="{lx + 14:.1f}" y="83" class="fg mono" font-size="11.5">{esc(name)}</text>'
-            f'<text x="{lx + 14 + name_w + 6:.1f}" y="83" class="faint" font-size="11">{pct_str}</text>'
-            f"</g>"
-        )
-        lx += item_widths[idx] + extra_gap
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Top languages">
-<style>
-  .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
-  .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
-  .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
-  .mono {{ font-family: {MONO}; }}
-</style>
-
-<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-
-<text x="24" y="28" class="faint" font-size="10.5" letter-spacing="1.2">TOP LANGUAGES</text>
-<text x="816" y="28" class="faint" font-size="10" text-anchor="end">public source repos</text>
-
-<clipPath id="bar-clip"><rect x="24" y="44" width="792" height="8" rx="4"/></clipPath>
-<g clip-path="url(#bar-clip)">{"".join(segs)}</g>
+<clipPath id="lang-clip"><rect x="0" y="170" width="{w}" height="7" rx="3.5"/></clipPath>
+<g clip-path="url(#lang-clip)">{"".join(segs)}</g>
 
 {"".join(legend_els)}
+
+<line class="sep" x1="0" y1="{h - 0.5:.1f}" x2="{w}" y2="{h - 0.5:.1f}"/>
 </svg>
 """
 
@@ -730,11 +715,8 @@ def main() -> None:
             (ASSETS / f"{proj['slug']}-{theme_name}.svg").write_text(
                 render_project_card(theme_name, proj), encoding="utf-8"
             )
-        (ASSETS / f"stats-{theme_name}.svg").write_text(
-            render_stats(theme_name, metrics), encoding="utf-8"
-        )
-        (ASSETS / f"langs-{theme_name}.svg").write_text(
-            render_langs(theme_name, metrics), encoding="utf-8"
+        (ASSETS / f"activity-{theme_name}.svg").write_text(
+            render_activity(theme_name, metrics), encoding="utf-8"
         )
         (ASSETS / f"stack-{theme_name}.svg").write_text(
             render_stack(theme_name), encoding="utf-8"
