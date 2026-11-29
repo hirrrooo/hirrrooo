@@ -3,15 +3,17 @@
   .card { fill: #11151c; stroke: #262c36; stroke-width: 1; }
   .fg { fill: #f0efe9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .mute { fill: #9399a3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .faint { fill: #8b949e; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
 </style>
 
 <rect class="card" x="0.5" y="0.5" width="411" height="143" rx="10"/>
 
-<!-- Top row: title + arrow -->
+<!-- Top row: title + link arrow or status -->
 <g>
   <text x="22" y="35" class="fg" font-size="16.5" font-weight="600" letter-spacing="-0.2">Kubernetes Homelab</text>
-  
+  <text x="390" y="34" class="faint" font-size="10.5" text-anchor="end">homelab</text>
 </g>
+
 <!-- Description -->
 <g>
   <text x="22" y="64" class="mute" font-size="12.5">Self-hosted 3-node cluster for my apps,</text>

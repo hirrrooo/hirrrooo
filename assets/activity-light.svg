@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="218" viewBox="0 0 840 218" role="img" aria-label="GitHub activity, weekday rhythm, and top languages">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240" role="img" aria-label="GitHub activity, weekday rhythm, and top languages">
 <style>
   .sep { stroke: #e8e5dc; stroke-width: 1; }
   .fg { fill: #191715; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .accent-val { fill: #c47a12; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .mute { fill: #5e5a54; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-  .faint { fill: #8c877f; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  .faint { fill: #6b665f; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .peak-bar { animation: breathe 4.2s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: 0.76; } }
@@ -32,9 +32,9 @@
 <text x="840" y="157" class="faint" font-size="10" text-anchor="end">public source repos</text>
 
 <clipPath id="lang-clip"><rect x="0" y="170" width="840" height="7" rx="3.5"/></clipPath>
-<g clip-path="url(#lang-clip)"><rect x="0.00" y="170" width="317.71" height="7" rx="2" fill="#c47a12"/><rect x="320.21" y="170" width="172.82" height="7" rx="2" fill="#3a76c0"/><rect x="495.52" y="170" width="168.22" height="7" rx="2" fill="#8462ba"/><rect x="666.24" y="170" width="64.82" height="7" rx="2" fill="#2f857e"/><rect x="733.56" y="170" width="22.55" height="7" rx="2" fill="#cf5b50"/><rect x="758.61" y="170" width="81.39" height="7" rx="2" fill="#8c877f"/></g>
+<g clip-path="url(#lang-clip)"><rect x="0.00" y="170" width="547.76" height="7" rx="2" fill="#c47a12"/><rect x="550.26" y="170" width="111.76" height="7" rx="2" fill="#3a76c0"/><rect x="664.52" y="170" width="38.88" height="7" rx="2" fill="#8462ba"/><rect x="705.90" y="170" width="38.41" height="7" rx="2" fill="#2f857e"/><rect x="746.81" y="170" width="37.17" height="7" rx="2" fill="#cf5b50"/><rect x="786.49" y="170" width="53.51" height="7" rx="2" fill="#8c877f"/></g>
 
-<g><circle cx="4.0" cy="197" r="3.5" fill="#c47a12"/><text x="14.0" y="201" class="fg mono" font-size="11.5">Go</text><text x="34.0" y="201" class="faint" font-size="11">38.4%</text></g><g><circle cx="134.5" cy="197" r="3.5" fill="#3a76c0"/><text x="144.5" y="201" class="fg mono" font-size="11.5">TypeScript</text><text x="220.5" y="201" class="faint" font-size="11">20.9%</text></g><g><circle cx="321.0" cy="197" r="3.5" fill="#8462ba"/><text x="331.0" y="201" class="fg mono" font-size="11.5">Svelte</text><text x="379.0" y="201" class="faint" font-size="11">20.3%</text></g><g><circle cx="479.6" cy="197" r="3.5" fill="#2f857e"/><text x="489.6" y="201" class="fg mono" font-size="11.5">Shell</text><text x="530.6" y="201" class="faint" font-size="11">7.8%</text></g><g><circle cx="624.4" cy="197" r="3.5" fill="#cf5b50"/><text x="634.4" y="201" class="fg mono" font-size="11.5">Ruby</text><text x="668.4" y="201" class="faint" font-size="11">2.7%</text></g><g><circle cx="762.2" cy="197" r="3.5" fill="#8c877f"/><text x="772.2" y="201" class="fg mono" font-size="11.5">Other</text><text x="813.2" y="201" class="faint" font-size="11">9.8%</text></g>
+<g><circle cx="4" cy="195" r="3.5" fill="#c47a12"/><text x="14" y="199" class="fg mono" font-size="11.5">Go<tspan class="faint" dx="8">66.2%</tspan></text></g><g><circle cx="294" cy="195" r="3.5" fill="#3a76c0"/><text x="304" y="199" class="fg mono" font-size="11.5">Shell<tspan class="faint" dx="8">13.5%</tspan></text></g><g><circle cx="584" cy="195" r="3.5" fill="#8462ba"/><text x="594" y="199" class="fg mono" font-size="11.5">Ruby<tspan class="faint" dx="8">4.7%</tspan></text></g><g><circle cx="4" cy="219" r="3.5" fill="#2f857e"/><text x="14" y="223" class="fg mono" font-size="11.5">QML<tspan class="faint" dx="8">4.6%</tspan></text></g><g><circle cx="294" cy="219" r="3.5" fill="#cf5b50"/><text x="304" y="223" class="fg mono" font-size="11.5">Python<tspan class="faint" dx="8">4.5%</tspan></text></g><g><circle cx="584" cy="219" r="3.5" fill="#8c877f"/><text x="594" y="223" class="fg mono" font-size="11.5">Other<tspan class="faint" dx="8">6.5%</tspan></text></g>
 
-<line class="sep" x1="0" y1="217.5" x2="840" y2="217.5"/>
+<line class="sep" x1="0" y1="239.5" x2="840" y2="239.5"/>
 </svg>

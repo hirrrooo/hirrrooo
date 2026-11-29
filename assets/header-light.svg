@@ -1,42 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="Jermaine — Systems and Security">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="188" viewBox="0 0 840 188" role="img" aria-label="Jermaine — Systems and Security">
 <style>
   .card { fill: #faf9f6; stroke: #e0ddd4; stroke-width: 1; }
   .sep { stroke: #e8e5dc; stroke-width: 1; }
   .fg { fill: #191715; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .mute { fill: #5e5a54; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-  .faint { fill: #8c877f; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  .faint { fill: #6b665f; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   .accent-txt { fill: #c47a12; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-  .cycle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 22px; opacity: 0; animation: cycle 16s ease-in-out infinite; }
-  .cycle-first { opacity: 1; }
-  @keyframes cycle {
-    0% { opacity: 0; }
-    2.5% { opacity: 1; }
-    21% { opacity: 1; }
-    23.5% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cycle { animation: none; opacity: 0; }
-    .cycle-first { opacity: 1; }
-  }
 </style>
 
 <!-- Left hero copy -->
 <g>
-  <text x="2" y="48" class="mute" font-size="18">hey, i&apos;m</text>
-
-  <text x="0" y="114" class="fg" font-size="68" font-weight="700" letter-spacing="-1.8">Jermaine</text>
-
-  <text x="2" y="156" class="mute" font-size="22">i build</text>
-  <text x="2" y="156" class="cycle cycle-first" style="animation-delay:-0.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-12.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-8.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="2" y="156" class="cycle" style="animation-delay:-4.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">self-hosted web apps</tspan></text>
+  <text x="2" y="46" class="mute" font-size="18">hey, i&apos;m</text>
+  <text x="0" y="112" class="fg" font-size="68" font-weight="700" letter-spacing="-1.8">Jermaine</text>
+  <text x="2" y="154" class="mute" font-size="21">i build <tspan class="accent-txt" font-weight="600">linux, k8s &amp; security tooling</tspan></text>
 </g>
 
-<!-- Right about card -->
+<!-- Right GitHub snapshot card -->
 <g>
-  <rect class="card" x="504.5" y="10.5" width="335" height="175" rx="10"/>
-  <text x="524" y="37" class="mute" font-size="12">a bit about me!</text>
-  <line class="sep" x1="524" y1="49" x2="820" y2="49"/>
+  <rect class="card" x="504.5" y="14.5" width="335" height="156" rx="10"/>
+  <text x="524" y="41" class="faint" font-size="11" letter-spacing="1.1">SNAPSHOT</text>
+  <line class="sep" x1="524" y1="53" x2="820" y2="53"/>
 </g>
-<g><text x="524" y="73" class="faint" font-size="11.5">role</text><text x="820" y="73" class="fg mono" font-size="11.5" text-anchor="end">sysadmin @ odu</text></g><g><text x="524" y="96" class="faint" font-size="11.5">latest</text><text x="820" y="96" class="fg mono" font-size="11.5" text-anchor="end">TakeTheLead</text></g><g><text x="524" y="119" class="faint" font-size="11.5">pushed</text><text x="820" y="119" class="fg mono" font-size="11.5" text-anchor="end">1d ago</text></g><g><text x="524" y="142" class="faint" font-size="11.5">streak</text><text x="820" y="142" class="fg mono" font-size="11.5" text-anchor="end">4d  (best 29d)</text></g><g><text x="524" y="165" class="faint" font-size="11.5">top lang</text><text x="820" y="165" class="fg mono" font-size="11.5" text-anchor="end">Go · 38%</text></g>
+<g><text x="524" y="76" class="faint" font-size="11.5">latest</text><text x="820" y="76" class="fg mono" font-size="11.5" text-anchor="end">dataretriever</text></g><g><text x="524" y="100" class="faint" font-size="11.5">pushed</text><text x="820" y="100" class="fg mono" font-size="11.5" text-anchor="end">Oct 17</text></g><g><text x="524" y="124" class="faint" font-size="11.5">streak</text><text x="820" y="124" class="fg mono" font-size="11.5" text-anchor="end">4d  (best 29d)</text></g><g><text x="524" y="148" class="faint" font-size="11.5">public repos</text><text x="820" y="148" class="fg mono" font-size="11.5" text-anchor="end">11</text></g>
 </svg>
