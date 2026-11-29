@@ -121,8 +121,8 @@ PROJECTS = [
         "slug": "project-lem",
         "title": "LEM",
         "lines": [
-            "Outbound Go agent & SvelteKit control plane",
-            "for Linux workstation fleets without inbound SSH.",
+            "Web control plane and Go agent for managing",
+            "Linux workstations remotely without SSH.",
         ],
         "tags": ["Go", "SvelteKit", "K8s"],
     },
@@ -130,8 +130,8 @@ PROJECTS = [
         "slug": "project-homelab",
         "title": "Kubernetes Homelab",
         "lines": [
-            "Hardened RKE2 Kubernetes on Proxmox VE with",
-            "Ansible, TrueNAS ZFS (RAIDZ2), and Pangolin.",
+            "Self-hosted 3-node cluster for my apps,",
+            "backed by redundant storage and remote access.",
         ],
         "tags": ["Proxmox", "RKE2", "ZFS"],
     },
@@ -139,8 +139,8 @@ PROJECTS = [
         "slug": "project-craftpane",
         "title": "CraftPane",
         "lines": [
-            "Self-hosted Go & SvelteKit panel for sibling",
-            "Docker Minecraft servers with SSE & mc-router.",
+            "Self-hosted web panel built with Go and",
+            "SvelteKit for running Docker Minecraft servers.",
         ],
         "tags": ["Go", "SvelteKit", "Docker"],
         "linked": False,
@@ -150,7 +150,7 @@ PROJECTS = [
         "title": "Kioku",
         "lines": [
             "Offline-first, Anki-compatible flashcard app",
-            "built with Svelte 5, Dexie & PostgreSQL 17.",
+            "built in SvelteKit for self-hosted studying.",
         ],
         "tags": ["SvelteKit", "Dexie", "PostgreSQL"],
     },
@@ -158,8 +158,8 @@ PROJECTS = [
         "slug": "project-pangolin",
         "title": "pangolin-blueprint-controller",
         "lines": [
-            "Kubernetes sidecar syncing annotated Services",
-            "into Pangolin Blueprints for Newt ingress.",
+            "Go controller that automatically exposes",
+            "Kubernetes services through Pangolin tunnels.",
         ],
         "tags": ["Go", "Kubernetes"],
     },

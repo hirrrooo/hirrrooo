@@ -15,7 +15,7 @@
 <!-- Description -->
 <g>
   <text x="22" y="64" class="mute" font-size="12.5">Offline-first, Anki-compatible flashcard app</text>
-  <text x="22" y="83" class="mute" font-size="12.5">built with Svelte 5, Dexie &amp; PostgreSQL 17.</text>
+  <text x="22" y="83" class="mute" font-size="12.5">built in SvelteKit for self-hosted studying.</text>
 </g>
 
 <!-- Bottom tags -->

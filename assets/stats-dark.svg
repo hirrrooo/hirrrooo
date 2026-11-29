@@ -14,7 +14,7 @@
 
 <rect class="card" x="0.5" y="0.5" width="839" height="239" rx="10"/>
 
-<g><text x="24" y="54" class="accent-val mono" font-size="27" font-weight="600">2,009</text><text x="24" y="75" class="mute" font-size="11.5">contributions (12mo)</text></g><g><text x="228" y="54" class="fg mono" font-size="27" font-weight="600">173</text><text x="228" y="75" class="mute" font-size="11.5">active days</text></g><g><text x="432" y="54" class="fg mono" font-size="27" font-weight="600">4d</text><text x="432" y="75" class="mute" font-size="11.5">current streak</text></g><g><text x="636" y="54" class="fg mono" font-size="27" font-weight="600">29d</text><text x="636" y="75" class="mute" font-size="11.5">longest streak</text></g>
+<g><text x="24" y="54" class="accent-val mono" font-size="27" font-weight="600">2,012</text><text x="24" y="75" class="mute" font-size="11.5">contributions (12mo)</text></g><g><text x="228" y="54" class="fg mono" font-size="27" font-weight="600">173</text><text x="228" y="75" class="mute" font-size="11.5">active days</text></g><g><text x="432" y="54" class="fg mono" font-size="27" font-weight="600">4d</text><text x="432" y="75" class="mute" font-size="11.5">current streak</text></g><g><text x="636" y="54" class="fg mono" font-size="27" font-weight="600">29d</text><text x="636" y="75" class="mute" font-size="11.5">longest streak</text></g>
 <line class="sep" x1="24" y1="92" x2="816" y2="92"/>
 
 <text x="24" y="133" class="faint" font-size="9.5">mon</text><text x="24" y="161" class="faint" font-size="9.5">wed</text><text x="24" y="189" class="faint" font-size="9.5">fri</text>
