@@ -15,5 +15,5 @@ Systems Administrator at **Old Dominion University** running production Linux, W
 ### activity
 
 <!-- activity starts -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="GitHub activity: 2,022 contributions over the last 12 months, 173 active days, 38/wk average, most active: thursdays; top public languages: Go 38.4%, TypeScript 20.9%, Svelte 20.3%, Shell 7.8%, Ruby 2.7%, Other 9.8%." src="assets/activity-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="GitHub activity: 2,051 contributions over the last 12 months, 175 active days, 39/wk average, most active: thursdays; top public languages: Go 38.4%, TypeScript 20.9%, Svelte 20.3%, Shell 7.8%, Ruby 2.7%, Other 9.8%." src="assets/activity-light.svg" width="100%"></picture>
 <!-- activity ends -->
