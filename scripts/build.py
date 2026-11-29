@@ -409,7 +409,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
         "fault-tolerant homelabs",
         "custom vr hardware &amp; pcbs",
     ]
-    tagline_delays = [0.0, -12.0, -8.0, -4.0]
+    tagline_delays = [-0.5, -12.5, -8.5, -4.5]
     tagline_els = []
     for idx, (phrase, delay) in enumerate(zip(taglines, tagline_delays)):
         cls = "cycle cycle-first" if idx == 0 else "cycle"
@@ -433,11 +433,11 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
   .pip {{ animation: pip-slide 11s ease-in-out infinite; }}
   .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
   @keyframes cycle {{
-    0% {{ opacity: 1; transform: translateY(0); }}
-    21% {{ opacity: 1; transform: translateY(0); }}
-    25% {{ opacity: 0; transform: translateY(-4px); }}
-    96% {{ opacity: 0; transform: translateY(4px); }}
-    100% {{ opacity: 1; transform: translateY(0); }}
+    0% {{ opacity: 0; }}
+    2.5% {{ opacity: 1; }}
+    21% {{ opacity: 1; }}
+    23.5% {{ opacity: 0; }}
+    100% {{ opacity: 0; }}
   }}
   @keyframes pip-slide {{
     0%, 100% {{ transform: translateY(0px); }}

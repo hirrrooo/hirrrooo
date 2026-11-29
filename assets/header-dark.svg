@@ -12,11 +12,11 @@
   .pip { animation: pip-slide 11s ease-in-out infinite; }
   .pulse { animation: pulse 2.8s ease-in-out infinite; }
   @keyframes cycle {
-    0% { opacity: 1; transform: translateY(0); }
-    21% { opacity: 1; transform: translateY(0); }
-    25% { opacity: 0; transform: translateY(-4px); }
-    96% { opacity: 0; transform: translateY(4px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% { opacity: 0; }
+    2.5% { opacity: 1; }
+    21% { opacity: 1; }
+    23.5% { opacity: 0; }
+    100% { opacity: 0; }
   }
   @keyframes pip-slide {
     0%, 100% { transform: translateY(0px); }
@@ -46,7 +46,7 @@
   <text x="30" y="102" class="fg" font-size="56" font-weight="700" letter-spacing="-1.4">hiro</text>
 
   <text x="30" y="135" class="mute" font-size="19">i build</text>
-  <text x="30" y="135" class="cycle cycle-first" style="animation-delay:0.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-12.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-8.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-4.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">custom vr hardware &amp; pcbs</tspan></text>
+  <text x="30" y="135" class="cycle cycle-first" style="animation-delay:-0.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-12.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-8.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-4.5s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">custom vr hardware &amp; pcbs</tspan></text>
 
   <text x="30" y="167" class="mute" font-size="12.5">sysadmin @ ODU  ·  founder @ SimpleFBT  ·  cars, drones &amp; tea</text>
   <text x="30" y="191" class="faint" font-size="10" letter-spacing="1.2">FROM BARE METAL TO PRODUCTION</text>
