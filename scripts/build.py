@@ -419,7 +419,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
             f'<tspan class="accent-txt" font-weight="600">{phrase}</tspan>'
             f"</text>"
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jermaine Lockett — Systems and Security">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="hiro — Systems and Security">
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
@@ -467,7 +467,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
     <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
   </g>
 
-  <text x="30" y="97" class="fg" font-size="45" font-weight="700" letter-spacing="-1.0">Jermaine Lockett</text>
+  <text x="30" y="102" class="fg" font-size="56" font-weight="700" letter-spacing="-1.4">hiro</text>
 
   <text x="30" y="135" class="mute" font-size="19">i build</text>
   {"".join(tagline_els)}

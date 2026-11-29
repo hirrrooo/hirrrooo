@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-label="Jermaine Lockett — Systems and Security">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-label="hiro — Systems and Security">
 <style>
   .card { fill: #faf9f6; stroke: #e0ddd4; stroke-width: 1; }
   .sep { stroke: #e8e5dc; stroke-width: 1; }
@@ -46,7 +46,7 @@
     <text x="44" y="45" class="faint" font-size="10.5" letter-spacing="1.4">SYSTEMS &amp; SECURITY  //  NORFOLK, VA</text>
   </g>
 
-  <text x="30" y="97" class="fg" font-size="45" font-weight="700" letter-spacing="-1.0">Jermaine Lockett</text>
+  <text x="30" y="102" class="fg" font-size="56" font-weight="700" letter-spacing="-1.4">hiro</text>
 
   <text x="30" y="135" class="mute" font-size="19">i build</text>
   <text x="30" y="135" class="cycle cycle-first" style="animation-delay:0.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">linux &amp; k8s infrastructure</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-12.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">endpoint security tooling</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-8.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">fault-tolerant homelabs</tspan></text><text x="30" y="135" class="cycle" style="animation-delay:-4.0s"><tspan fill="transparent">i build </tspan><tspan class="accent-txt" font-weight="600">custom vr hardware &amp; pcbs</tspan></text>

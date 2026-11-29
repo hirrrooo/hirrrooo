@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Jermaine Lockett — Systems & Security" src="assets/header-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="hiro — Systems & Security" src="assets/header-light.svg" width="100%"></picture>
 
 <a href="https://jermainelockett.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img alt="jermainelockett.com" src="assets/link-site-light.svg"></picture></a>&nbsp;
 <a href="https://jermainelockett.com/resume"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-resume-dark.svg"><img alt="resume" src="assets/link-resume-light.svg"></picture></a>
