@@ -163,37 +163,6 @@ PROJECTS = [
     },
 ]
 
-STACK_ROWS = [
-    ("LANGUAGES", ["Go", "Python", "TypeScript", "Bash", "PowerShell"]),
-    (
-        "INFRASTRUCTURE",
-        [
-            "Linux",
-            "RKE2 K8s",
-            "Proxmox VE",
-            "TrueNAS ZFS",
-            "Ansible",
-            "Docker",
-            "GitLab CI",
-            "Helm",
-        ],
-    ),
-    (
-        "IDENTITY & SEC",
-        [
-            "Keycloak (OIDC/LDAP)",
-            "Active Directory",
-            "Zero-Trust",
-            "Palo Alto NGFW",
-            "CrowdStrike",
-        ],
-    ),
-    (
-        "WEB & HARDWARE",
-        ["SvelteKit", "Tailwind", "PostgreSQL", "Prisma", "Custom PCBs", "3D CAD"],
-    ),
-]
-
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
@@ -651,51 +620,6 @@ def render_activity(theme_name: str, m: dict[str, Any]) -> str:
 """
 
 
-def render_stack(theme_name: str) -> str:
-    t = THEMES[theme_name]
-    w, h = 840, 174
-
-    rows_svg = []
-    for r_idx, (group_label, items) in enumerate(STACK_ROWS):
-        y = 30 + r_idx * 36
-        chips = []
-        cx = 166.0
-        for item in items:
-            pw = mono_pill_width(item, font_px=11.0, pad_x=9.5)
-            chips.append(
-                f'<rect x="{cx:.1f}" y="{y - 14}" width="{pw:.1f}" height="23" rx="5.5" '
-                f'fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
-                f'<text x="{cx + pw / 2:.1f}" y="{y + 1.5}" fill="{t["fg"]}" font-family="{MONO}" '
-                f'font-size="11" text-anchor="middle">{esc(item)}</text>'
-            )
-            cx += pw + 7.0
-
-        sep = (
-            f'<line class="sep" x1="24" y1="{y + 18}" x2="816" y2="{y + 18}"/>'
-            if r_idx < len(STACK_ROWS) - 1
-            else ""
-        )
-        rows_svg.append(
-            f"<g>"
-            f'<text x="24" y="{y + 1.5}" class="faint" font-size="10" letter-spacing="1.2">{esc(group_label)}</text>'
-            f'{"".join(chips)}'
-            f"</g>{sep}"
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Technical stack">
-<style>
-  .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
-  .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
-  .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
-  /* static crisp architectural spec card */
-</style>
-
-<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-{"".join(rows_svg)}
-</svg>
-"""
-
-
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     user = fetch_github_data()
@@ -717,9 +641,6 @@ def main() -> None:
             )
         (ASSETS / f"activity-{theme_name}.svg").write_text(
             render_activity(theme_name, metrics), encoding="utf-8"
-        )
-        (ASSETS / f"stack-{theme_name}.svg").write_text(
-            render_stack(theme_name), encoding="utf-8"
         )
 
     print(
