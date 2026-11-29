@@ -82,7 +82,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_soft": "rgba(237, 163, 56, 0.16)",
         "chip_bg": "#161b23",
         "chip_border": "#2b323d",
-        "heat": ["#161b22", "#4a361a", "#7f5822", "#b77c2d", "#eda338"],
         "lang_palette": [
             "#eda338",
             "#5893d4",
@@ -104,7 +103,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_soft": "rgba(196, 122, 18, 0.12)",
         "chip_bg": "#f1efe8",
         "chip_border": "#dcd8cd",
-        "heat": ["#ece9e1", "#f3dfb9", "#e9be72", "#d99b3a", "#c47a12"],
         "lang_palette": [
             "#c47a12",
             "#3a76c0",
@@ -121,8 +119,8 @@ PROJECTS = [
         "slug": "project-lem",
         "title": "LEM",
         "lines": [
-            "Web control plane and Go agent for managing",
-            "Linux workstations remotely without SSH.",
+            "Web dashboard and Go agent for monitoring",
+            "and managing Linux workstations remotely.",
         ],
         "tags": ["Go", "SvelteKit", "K8s"],
     },
@@ -311,26 +309,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
         top_langs = [(k, v * 100.0 / total_bytes) for k, v in head]
         top_langs.append(("Other", other_bytes * 100.0 / total_bytes))
 
-    # Quantile thresholds for heatmap levels 1..4 based on non-zero days
-    nonzero = sorted(d["contributionCount"] for d in days if d["contributionCount"] > 0)
-    if nonzero:
-        q1 = nonzero[max(0, int(len(nonzero) * 0.25) - 1)]
-        q2 = nonzero[max(0, int(len(nonzero) * 0.55) - 1)]
-        q3 = nonzero[max(0, int(len(nonzero) * 0.82) - 1)]
-    else:
-        q1, q2, q3 = 1, 3, 6
-
-    def heat_level(count: int) -> int:
-        if count <= 0:
-            return 0
-        if count <= q1:
-            return 1
-        if count <= q2:
-            return 2
-        if count <= q3:
-            return 3
-        return 4
-
     return {
         "now": now,
         "updated_label": now.strftime("%b %d, %Y").lower().replace(" 0", " "),
@@ -344,7 +322,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
         "top_langs": top_langs,
         "top_lang_label": f"{top_langs[0][0]} · {top_langs[0][1]:.0f}%" if top_langs else "Go",
         "weeks": weeks,
-        "heat_level": heat_level,
     }
 
 
@@ -513,7 +490,7 @@ def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
 
 def render_stats(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 840, 240
+    w, h = 840, 198
 
     kpis = [
         (f"{m['total_contribs']:,}", "contributions (12mo)", True),
@@ -527,84 +504,120 @@ def render_stats(theme_name: str, m: dict[str, Any]) -> str:
         val_cls = "accent-val" if highlight else "fg"
         kpi_els.append(
             f"<g>"
-            f'<text x="{x}" y="54" class="{val_cls} mono" font-size="27" font-weight="600">{esc(val)}</text>'
-            f'<text x="{x}" y="75" class="mute" font-size="11.5">{esc(label)}</text>'
+            f'<text x="{x}" y="48" class="{val_cls} mono" font-size="26" font-weight="600">{esc(val)}</text>'
+            f'<text x="{x}" y="68" class="mute" font-size="11.5">{esc(label)}</text>'
             f"</g>"
         )
 
-    # Heatmap grid (up to 53 weeks x 7 days)
+    # Smooth weekly contribution cadence sparkline (replaces redundant 12-month square grid)
     weeks = m["weeks"][-53:]
-    cell = 11
-    gap = 3
-    step = cell + gap
-    grid_w = len(weeks) * step - gap
-    grid_x = 816 - grid_w  # right-align cleanly with right padding 24px
-    grid_y = 110
+    totals = [sum(int(d["contributionCount"]) for d in wk["contributionDays"]) for wk in weeks]
+    max_wk = max(totals) if totals else 1
+    scale_max = max(max_wk, 1)
+    n = len(totals)
 
-    day_labels = [
-        (1, "mon"),
-        (3, "wed"),
-        (5, "fri"),
-    ]
-    day_label_els = [
-        f'<text x="24" y="{grid_y + row * step + 9}" class="faint" font-size="9.5">{lbl}</text>'
-        for row, lbl in day_labels
-    ]
+    x_left, x_right = 24.0, 816.0
+    y_top, y_bot = 114.0, 164.0
+    step_x = (x_right - x_left) / max(1, n - 1)
+    xs = [x_left + i * step_x for i in range(n)]
+    ys = [y_bot - (v / scale_max) * (y_bot - y_top) for v in totals]
 
-    heat_fn = m["heat_level"]
-    cells = []
-    for wi, week in enumerate(weeks):
-        x = grid_x + wi * step
-        col_delay = (wi * 0.14) % 5.6
-        for day in week["contributionDays"]:
-            row = int(day["weekday"])
-            y = grid_y + row * step
-            lvl = heat_fn(int(day["contributionCount"]))
-            fill = t["heat"][lvl]
-            if lvl == 4:
-                cells.append(
-                    f'<rect class="hi" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" '
-                    f'fill="{fill}" style="animation-delay:{col_delay:.2f}s"/>'
-                )
+    # Monotonic cubic Hermite spline (Fritsch-Carlson) for smooth, overshoot-free curve
+    if n >= 2:
+        slopes = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
+        tangents = [0.0] * n
+        tangents[0] = slopes[0]
+        tangents[-1] = slopes[-1]
+        for i in range(1, n - 1):
+            if slopes[i - 1] * slopes[i] <= 0:
+                tangents[i] = 0.0
             else:
-                cells.append(
-                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>'
-                )
+                avg = (slopes[i - 1] + slopes[i]) * 0.5
+                limit = 2.0 * min(abs(slopes[i - 1]), abs(slopes[i]))
+                tangents[i] = max(-limit, min(limit, avg))
 
-    # Legend on bottom right
-    legend = []
-    lx = 708
-    for lvl, col in enumerate(t["heat"]):
-        legend.append(
-            f'<rect x="{lx + lvl * 14}" y="213" width="10" height="10" rx="2" fill="{col}"/>'
-        )
+        line_parts = [f"M{xs[0]:.1f},{ys[0]:.1f}"]
+        for i in range(n - 1):
+            dx = xs[i + 1] - xs[i]
+            c1x = xs[i] + dx / 3.0
+            c1y = max(y_top, min(y_bot, ys[i] + tangents[i] * dx / 3.0))
+            c2x = xs[i + 1] - dx / 3.0
+            c2y = max(y_top, min(y_bot, ys[i + 1] - tangents[i + 1] * dx / 3.0))
+            line_parts.append(
+                f"C{c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} {xs[i + 1]:.1f},{ys[i + 1]:.1f}"
+            )
+        line_d = " ".join(line_parts)
+        area_d = f"{line_d} L{xs[-1]:.1f},{y_bot:.1f} L{xs[0]:.1f},{y_bot:.1f} Z"
+    else:
+        line_d = f"M{x_left:.1f},{y_bot:.1f} L{x_right:.1f},{y_bot:.1f}"
+        area_d = f"{line_d} Z"
+
+    # Month ticks aligned to actual week boundaries
+    month_labels = []
+    seen_month = ""
+    last_lbl_x = -999.0
+    for i, wk in enumerate(weeks):
+        days = wk["contributionDays"]
+        if not days:
+            continue
+        d_obj = dt.date.fromisoformat(days[0]["date"])
+        if i == 0 and d_obj.day > 15:
+            seen_month = d_obj.strftime("%Y-%m")
+            continue
+        ym = d_obj.strftime("%Y-%m")
+        if ym != seen_month:
+            seen_month = ym
+            if xs[i] - last_lbl_x >= 46.0 and xs[i] <= x_right - 26.0:
+                month_labels.append(
+                    f'<text x="{xs[i]:.1f}" y="182" class="faint" font-size="9.5">{d_obj.strftime("%b").lower()}</text>'
+                )
+                last_lbl_x = xs[i]
+
+    # Latest point marker
+    end_x, end_y = (xs[-1], ys[-1]) if n else (x_right, y_bot)
+    fill_top_op = "0.26" if theme_name == "dark" else "0.20"
+    y_mid = (y_top + y_bot) * 0.5
+    grad_id = f"cadence-grad-{theme_name}"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contribution activity">
+<defs>
+  <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{fill_top_op}"/>
+    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>
+  </linearGradient>
+</defs>
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
+  .grid {{ stroke: {t["sep"]}; stroke-width: 1; stroke-dasharray: 2 4; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .accent-val {{ fill: {t["accent"]}; font-family: {MONO}; }}
   .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
   .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
   .mono {{ font-family: {MONO}; }}
-  .hi {{ animation: ember 5.6s ease-in-out infinite; }}
-  @keyframes ember {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.68; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .hi {{ animation: none; }} }}
+  .halo {{ animation: ping 3s ease-in-out infinite; }}
+  @keyframes ping {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 0.10; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .halo {{ animation: none; }} }}
 </style>
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
 
 {"".join(kpi_els)}
-<line class="sep" x1="24" y1="92" x2="816" y2="92"/>
+<line class="sep" x1="24" y1="82" x2="816" y2="82"/>
 
-{"".join(day_label_els)}
-<g>{"".join(cells)}</g>
+<text x="24" y="101" class="faint" font-size="10" letter-spacing="1.2">WEEKLY CADENCE</text>
+<text x="816" y="101" class="faint" font-size="10" text-anchor="end">peak {max_wk}/wk  ·  updated {esc(m["updated_label"])}</text>
 
-<text x="24" y="222" class="faint" font-size="10">last 12 months  ·  updated {esc(m["updated_label"])}</text>
-<text x="699" y="222" class="faint" font-size="10" text-anchor="end">less</text>
-{"".join(legend)}
-<text x="782" y="222" class="faint" font-size="10">more</text>
+<line class="grid" x1="24" y1="{y_mid:.1f}" x2="816" y2="{y_mid:.1f}"/>
+<line class="sep" x1="24" y1="{y_bot:.1f}" x2="816" y2="{y_bot:.1f}"/>
+
+<path d="{area_d}" fill="url(#{grad_id})"/>
+<path d="{line_d}" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle class="halo" cx="{end_x:.1f}" cy="{end_y:.1f}" r="6" fill="{t["accent"]}"/>
+<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.8" fill="{t["accent"]}"/>
+
+{"".join(month_labels)}
 </svg>
 """
 
