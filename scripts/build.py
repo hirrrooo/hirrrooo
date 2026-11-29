@@ -136,16 +136,6 @@ PROJECTS = [
         "linked": False,
     },
     {
-        "slug": "project-craftpane",
-        "title": "CraftPane",
-        "lines": [
-            "Self-hosted web panel built with Go and",
-            "SvelteKit for running Docker Minecraft servers.",
-        ],
-        "tags": ["Go", "SvelteKit", "Docker"],
-        "linked": False,
-    },
-    {
         "slug": "project-kioku",
         "title": "Kioku",
         "lines": [
@@ -323,7 +313,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
         "linux &amp; k8s infrastructure",
         "endpoint security tooling",
         "fault-tolerant homelabs",
-        "custom vr hardware &amp; pcbs",
+        "self-hosted web apps",
     ]
     tagline_delays = [-0.5, -12.5, -8.5, -4.5]
     tagline_els = []
@@ -335,7 +325,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
             f'<tspan class="accent-txt" font-weight="600">{phrase}</tspan>'
             f"</text>"
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="hiro — Systems and Security">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jermaine — Systems and Security">
 <style>
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .sep {{ stroke: {t["sep"]}; stroke-width: 1; }}
@@ -363,7 +353,7 @@ def render_header(theme_name: str, m: dict[str, Any]) -> str:
 <g>
   <text x="2" y="48" class="mute" font-size="18">hey, i&apos;m</text>
 
-  <text x="0" y="114" class="fg" font-size="72" font-weight="700" letter-spacing="-2.0">hiro</text>
+  <text x="0" y="114" class="fg" font-size="68" font-weight="700" letter-spacing="-1.8">Jermaine</text>
 
   <text x="2" y="156" class="mute" font-size="22">i build</text>
   {"".join(tagline_els)}
