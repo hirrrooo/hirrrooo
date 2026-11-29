@@ -51,13 +51,9 @@ query($login: String!) {
         name
         description
         url
-        stargazerCount
         pushedAt
         primaryLanguage {
           name
-        }
-        latestRelease {
-          tagName
         }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
@@ -129,9 +125,6 @@ PROJECTS = [
             "for Linux workstation fleets without inbound SSH.",
         ],
         "tags": ["Go", "SvelteKit", "K8s"],
-        "repo": None,
-        "meta_static": "fleet tool",
-        "accent_dot": False,
     },
     {
         "slug": "project-homelab",
@@ -141,9 +134,6 @@ PROJECTS = [
             "Ansible, TrueNAS ZFS (RAIDZ2), and Pangolin.",
         ],
         "tags": ["Proxmox", "RKE2", "ZFS"],
-        "repo": None,
-        "meta_static": "write-up soon",
-        "accent_dot": True,
     },
     {
         "slug": "project-pangolin",
@@ -153,9 +143,6 @@ PROJECTS = [
             "into Pangolin Blueprints for Newt ingress.",
         ],
         "tags": ["Go", "Kubernetes"],
-        "repo": "pangolin-blueprint-controller",
-        "meta_static": None,
-        "accent_dot": False,
     },
     {
         "slug": "project-trackers",
@@ -165,9 +152,6 @@ PROJECTS = [
             "and JST wiring specs for DIY SlimeVR trackers.",
         ],
         "tags": ["PCB", "3D CAD", "Hardware"],
-        "repo": "Better-Extension-Trackers",
-        "meta_static": None,
-        "accent_dot": False,
     },
 ]
 
@@ -294,7 +278,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
             run = 0
 
     repos = user["repositories"]["nodes"]
-    repos_by_name = {r["name"]: r for r in repos}
 
     # Latest pushed public source repo (excluding the profile README repo itself)
     non_profile_repos = [r for r in repos if r["name"].lower() != PROFILE_REPO.lower()]
@@ -352,7 +335,6 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
         "top_lang_label": f"{top_langs[0][0]} · {top_langs[0][1]:.0f}%" if top_langs else "Go",
         "weeks": weeks,
         "heat_level": heat_level,
-        "repos_by_name": repos_by_name,
     }
 
 
@@ -467,24 +449,9 @@ def render_link_pill(theme_name: str, label: str, kind: str) -> str:
 """
 
 
-def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]) -> str:
+def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
     t = THEMES[theme_name]
     w, h = 412, 144
-
-    # Live right-hand metadata
-    meta_text = proj["meta_static"] or ""
-    if proj["repo"]:
-        repo_info = m["repos_by_name"].get(proj["repo"])
-        parts: list[str] = []
-        if repo_info:
-            rel = repo_info.get("latestRelease")
-            if rel and rel.get("tagName"):
-                parts.append(rel["tagName"])
-            stars = int(repo_info.get("stargazerCount", 0))
-            if stars > 0:
-                parts.append(f"★ {stars}")
-        meta_text = " · ".join(parts) if parts else "open source"
-
     # Stack tags along bottom left
     tag_els = []
     tx = 22.0
@@ -498,19 +465,6 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
         )
         tx += tw + 6.0
 
-    # Meta on bottom right
-    meta_el = ""
-    if meta_text:
-        dot_svg = ""
-        if proj["accent_dot"]:
-            est_w = len(meta_text) * 6.5
-            dot_x = 390 - est_w - 9
-            dot_svg = f'<circle class="pulse" cx="{dot_x:.1f}" cy="116.5" r="2.5" fill="{t["accent"]}"/>'
-        meta_el = (
-            f"{dot_svg}"
-            f'<text x="390" y="120" fill="{t["faint"]}" font-family="{MONO}" '
-            f'font-size="10.8" text-anchor="end">{esc(meta_text)}</text>'
-        )
 
     title_size = "15.5" if len(proj["title"]) > 22 else "16.5"
 
@@ -519,9 +473,6 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
-  .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
-  @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; }} }}
 </style>
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
@@ -538,10 +489,9 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
   <text x="22" y="83" class="mute" font-size="12.5">{esc(proj["lines"][1])}</text>
 </g>
 
-<!-- Bottom tags & metadata -->
+<!-- Bottom tags -->
 <g>
   {"".join(tag_els)}
-  {meta_el}
 </g>
 </svg>
 """
@@ -777,7 +727,7 @@ def main() -> None:
         )
         for proj in PROJECTS:
             (ASSETS / f"{proj['slug']}-{theme_name}.svg").write_text(
-                render_project_card(theme_name, proj, metrics), encoding="utf-8"
+                render_project_card(theme_name, proj), encoding="utf-8"
             )
         (ASSETS / f"stats-{theme_name}.svg").write_text(
             render_stats(theme_name, metrics), encoding="utf-8"
