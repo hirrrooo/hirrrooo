@@ -123,7 +123,6 @@ THEMES: dict[str, dict[str, Any]] = {
 PROJECTS = [
     {
         "slug": "project-lem",
-        "index": "01",
         "title": "LEM",
         "lines": [
             "Outbound Go agent & SvelteKit control plane",
@@ -136,7 +135,6 @@ PROJECTS = [
     },
     {
         "slug": "project-homelab",
-        "index": "02",
         "title": "Kubernetes Homelab",
         "lines": [
             "Hardened RKE2 Kubernetes on Proxmox VE with",
@@ -149,7 +147,6 @@ PROJECTS = [
     },
     {
         "slug": "project-pangolin",
-        "index": "03",
         "title": "pangolin-blueprint-controller",
         "lines": [
             "Kubernetes sidecar syncing annotated Services",
@@ -162,7 +159,6 @@ PROJECTS = [
     },
     {
         "slug": "project-trackers",
-        "index": "04",
         "title": "Better-Extension-Trackers",
         "lines": [
             "Open-source carrier PCBs, 3D-printable cases,",
@@ -523,7 +519,6 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
   .card {{ fill: {t["card"]}; stroke: {t["border"]}; stroke-width: 1; }}
   .fg {{ fill: {t["fg"]}; font-family: {SANS}; }}
   .mute {{ fill: {t["mute"]}; font-family: {SANS}; }}
-  .faint {{ fill: {t["faint"]}; font-family: {MONO}; }}
   .pulse {{ animation: pulse 2.8s ease-in-out infinite; }}
   @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
   @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; }} }}
@@ -531,10 +526,9 @@ def render_project_card(theme_name: str, proj: dict[str, Any], m: dict[str, Any]
 
 <rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
 
-<!-- Top row: index + title + arrow -->
+<!-- Top row: title + arrow -->
 <g>
-  <text x="22" y="34" class="faint" font-size="10.5">{esc(proj["index"])}</text>
-  <text x="44" y="35" class="fg" font-size="{title_size}" font-weight="600" letter-spacing="-0.2">{esc(proj["title"])}</text>
+  <text x="22" y="35" class="fg" font-size="{title_size}" font-weight="600" letter-spacing="-0.2">{esc(proj["title"])}</text>
   <path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 
