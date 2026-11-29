@@ -136,6 +136,25 @@ PROJECTS = [
         "tags": ["Proxmox", "RKE2", "ZFS"],
     },
     {
+        "slug": "project-craftpane",
+        "title": "CraftPane",
+        "lines": [
+            "Self-hosted Go & SvelteKit panel for sibling",
+            "Docker Minecraft servers with SSE & mc-router.",
+        ],
+        "tags": ["Go", "SvelteKit", "Docker"],
+        "linked": False,
+    },
+    {
+        "slug": "project-kioku",
+        "title": "Kioku",
+        "lines": [
+            "Offline-first, Anki-compatible flashcard app",
+            "built with Svelte 5, Dexie & PostgreSQL 17.",
+        ],
+        "tags": ["SvelteKit", "Dexie", "PostgreSQL"],
+    },
+    {
         "slug": "project-pangolin",
         "title": "pangolin-blueprint-controller",
         "lines": [
@@ -143,15 +162,6 @@ PROJECTS = [
             "into Pangolin Blueprints for Newt ingress.",
         ],
         "tags": ["Go", "Kubernetes"],
-    },
-    {
-        "slug": "project-trackers",
-        "title": "Better-Extension-Trackers",
-        "lines": [
-            "Open-source carrier PCBs, 3D-printable cases,",
-            "and JST wiring specs for DIY SlimeVR trackers.",
-        ],
-        "tags": ["PCB", "3D CAD", "Hardware"],
     },
 ]
 
@@ -465,8 +475,13 @@ def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
         )
         tx += tw + 6.0
 
-
     title_size = "15.5" if len(proj["title"]) > 22 else "16.5"
+    arrow_el = (
+        f'<path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="{t["accent"]}" '
+        f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        if proj.get("linked", True)
+        else ""
+    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(proj["title"])}">
 <style>
@@ -480,9 +495,8 @@ def render_project_card(theme_name: str, proj: dict[str, Any]) -> str:
 <!-- Top row: title + arrow -->
 <g>
   <text x="22" y="35" class="fg" font-size="{title_size}" font-weight="600" letter-spacing="-0.2">{esc(proj["title"])}</text>
-  <path d="M380 35 l7 -7 M381 28 h6 v6" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  {arrow_el}
 </g>
-
 <!-- Description -->
 <g>
   <text x="22" y="64" class="mute" font-size="12.5">{esc(proj["lines"][0])}</text>
