@@ -15,7 +15,7 @@
 
 <!-- Top left: 12-month headline KPIs -->
 <text x="0" y="25" class="faint" font-size="10" letter-spacing="1.2">12 MONTHS</text>
-<g><text x="0" y="70" class="accent-val mono" font-size="27" font-weight="600">2,302</text><text x="0" y="91" class="mute" font-size="11.5">contributions</text></g><g><text x="158" y="70" class="fg mono" font-size="27" font-weight="600">195</text><text x="158" y="91" class="mute" font-size="11.5">active days</text></g><g><text x="298" y="70" class="fg mono" font-size="27" font-weight="600">43/wk</text><text x="298" y="91" class="mute" font-size="11.5">weekly avg</text></g>
+<g><text x="0" y="70" class="accent-val mono" font-size="27" font-weight="600">2,302</text><text x="0" y="91" class="mute" font-size="11.5">contributions</text></g><g><text x="158" y="70" class="fg mono" font-size="27" font-weight="600">195</text><text x="158" y="91" class="mute" font-size="11.5">active days</text></g><g><text x="298" y="70" class="fg mono" font-size="27" font-weight="600">44/wk</text><text x="298" y="91" class="mute" font-size="11.5">weekly avg</text></g>
 <text x="0" y="116" class="faint" font-size="10">most active: thursdays</text>
 
 <line class="sep" x1="454" y1="16" x2="454" y2="118"/>
